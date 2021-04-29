@@ -4,6 +4,7 @@ Download the .ISO file from <a href="https://ubuntu.com/download/server">ubuntu.
 Upload the ISO to ProxMox.
 Naviugating to Storage View in the top-left corner of the ProxMox web UI, click your node name, then local.
 From here, upload the ISO.
+
 ![Upload ISO](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/uploadiso.png?raw=true "Upload ISO")
 ## Create the VM
 
@@ -77,9 +78,10 @@ Then run
 sudo netplan apply
 ```
 ### Configure for your environment
-From the ProxMox web UI, navigate to the LibreQoS Ubuntu VM, then open Hardware.
-Make note of the MAC address assigned to the two additional interfaces you added.
-Determine which ports will be used for the edge or core, and mark those interfaces with a label maker on the physical machine.
+* From the ProxMox web UI, navigate to the LibreQoS Ubuntu VM, then open Hardware.
+* Make note of the MAC address assigned to the two additional interfaces you added.
+* Determine which ports will be used for the edge or core, and mark those interfaces with a label maker on the physical machine.
+
 From the command line of the LibreQoS Ubuntu VM, find the MAC address of the interfaces with
 ```
 ip link
