@@ -2,7 +2,7 @@
 ## Download Ubuntu Server 20.04 LTS
 Download the .ISO file from <a href="https://ubuntu.com/download/server">ubuntu.com/download/server</a> (Option 2: Manual server installation).
 Upload the ISO to ProxMox.
-Naviugating to Storage View in the top-left corner of the ProxMox web UI, click your node name, then local.
+Navigating to Storage View in the top-left corner of the ProxMox web UI, click your node name, then local.
 From here, upload the ISO.
 
 ![Upload ISO](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/uploadiso.png?raw=true "Upload ISO")
@@ -23,6 +23,9 @@ You can enable <a href="https://www.reddit.com/r/Proxmox/comments/asakcb/problem
 ![Network](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/network.png?raw=true "Network")
 
 ## Install Ubuntu
+From the ProxMox Web UI, double click your LibreQoS Ubuntu VM to open a console window.
+Follow the steps to install Ubuntu Server.
+On the Networking settings step, it is recommended to assign a static IP address.
 ### Install Required Prerequisites
 
 ```
@@ -76,7 +79,7 @@ Then run
 ```
 sudo netplan apply
 ```
-### Configure for your environment
+## Configure for your environment
 * From the ProxMox web UI, navigate to the LibreQoS Ubuntu VM, then open Hardware.
 * Make note of the MAC address assigned to the two additional interfaces you added.
 * Determine which ports will be used for the edge or core, and mark those interfaces with a label maker on the physical machine.
@@ -87,7 +90,7 @@ ip link
 ```
 And note which interface corresponds to your edge/core. It will be needed for the steps below.
 
-#### Modify ispConfig.py
+### Modify ispConfig.py
 * Set pipeBandwidthCapacityMbps to match the bandwidth in Mbps of your network's (presumably symmetrical) WAN Internet connection
 * Set interfaceA to the interface facing your core router (or bridged internal network if your network is bridged)
 * Set interfaceB to the interface facing your edge router
