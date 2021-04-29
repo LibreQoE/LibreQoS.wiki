@@ -115,7 +115,7 @@ sudo python3 ./LibreQoS.py
 ```
 ### Running as a service
 You can use the scheduled.py file to set the time of day you want the shapers to be refreshed at after the initial run.
-On linux distributions that use systemd, such as Ubuntu, add the following to /etc/systemd/system/LibreQoS.service, replacing "/home/$USER/LibreQoSDirectory" with wherever you downloaded LibreQoS to:
+On linux distributions that use systemd, such as Ubuntu, we add the following to /etc/systemd/system/LibreQoS.service, replacing "/home/$USER/LibreQoSDirectory" with wherever you downloaded LibreQoS to:
 ```
 [Unit]
 After=network.service
