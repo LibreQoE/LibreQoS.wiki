@@ -8,8 +8,8 @@
 You can enable <a href="https://www.reddit.com/r/Proxmox/comments/asakcb/problem_with_ram_cache/">ballooning memory</a>  to allow freed up memory to be reclaimed by the hypervisor.
 ![Network](docs/guide/network.png?raw=true "Network")
 
-##Install Ubuntu
-###Install Required Prerequisites
+## Install Ubuntu
+### Install Required Prerequisites
 ```
 sudo apt update
 sudo apt install python3-pip
@@ -17,7 +17,7 @@ python3 -m pip install ipaddress schedule prettytable
 sudo python3 -m pip install ipaddress schedule prettytable
 sudo apt-get install qemu-guest-agent
 ```
-##Assign Edge/Core Network Interfaces
+## Assign Edge/Core Network Interfaces
 
 In this case we have an <a href="https://www.fs.com/products/75602.html">Intel XL710-BM1</a> with 4 SFP+ ports.
 
