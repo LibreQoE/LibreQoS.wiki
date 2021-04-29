@@ -26,8 +26,10 @@ You can enable <a href="https://www.reddit.com/r/Proxmox/comments/asakcb/problem
 From the ProxMox Web UI, double click your LibreQoS Ubuntu VM to open a console window.
 Follow the steps to install Ubuntu Server.
 On the Networking settings step, it is recommended to assign a static IP address.
-### Install Required Prerequisites
+Ensure SSH server is enabled so you can more easily log into the VM later.
 
+### Install Required Prerequisites
+Log into the new VM by SSH, and run these commands to install required prerequisites
 ```
 sudo apt update
 sudo apt install python3-pip
