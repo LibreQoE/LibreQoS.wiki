@@ -8,7 +8,7 @@
 
 You can enable <a href="https://www.reddit.com/r/Proxmox/comments/asakcb/problem_with_ram_cache/">ballooning memory</a>  to allow freed up memory to be reclaimed by the hypervisor.
 
-![Network](docs/guide/network.png?raw=true "Network")
+![Network](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/network.png?raw=true "Network")
 
 ## Install Ubuntu
 ### Install Required Prerequisites
