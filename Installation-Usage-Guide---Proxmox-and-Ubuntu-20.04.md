@@ -16,6 +16,10 @@ LibreQoS itself is very small at <1MB.
 If storage is not a concern, using up to 32GiB of VM disk space is fine.
 
 ![CPU](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/cpu.png?raw=true "CPU")
+
+Set sockets to 1 and cores to the numebr of cores available to your ProxMox host (not threads, just cores).
+Performance may benefit from diabling hyperthreading in the BIOS of the server.
+
 ![Memory](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/mem.png?raw=true "Memory")
 
 You can enable <a href="https://www.reddit.com/r/Proxmox/comments/asakcb/problem_with_ram_cache/">ballooning memory</a>  to allow freed up memory to be reclaimed by the hypervisor.
