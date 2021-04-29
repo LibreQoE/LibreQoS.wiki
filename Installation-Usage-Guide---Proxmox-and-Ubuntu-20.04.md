@@ -124,4 +124,4 @@ sudo systemctl restart LibreQoS.service
 ```
 python3 ./stats.py
 ```
-![Stats](docs/stats.png?raw=true "Stats")
+![Stats](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/stats.png?raw=true "Stats")
