@@ -43,7 +43,7 @@ sudo apt-get install qemu-guest-agent
 In this case we have an <a href="https://www.fs.com/products/75602.html">Intel XL710-BM1</a> with 4 SFP+ ports.
 ![Interfaces](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/interfaces.png?raw=true "Interfaces")
 
-On the settings for the LibreQoS Ubuntu VM, add the two ProxMox bridge interfaces you will connect to your edge and core routers.
+On the settings for the LibreQoS Ubuntu VM, add the two ProxMox bridge interfaces you will connect to your edge and core routers. In this example, vmb200 and vmbr201 (corresponding to ports 2 and 3 of the 4-port network card) are added to the interfaces of the LibreQoS VM.
 Ensure firewall is unchecked for these interfaces, as that would limit performance.
 
 ![Add Interface](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/addinterface.png?raw=true "Add Interface")
