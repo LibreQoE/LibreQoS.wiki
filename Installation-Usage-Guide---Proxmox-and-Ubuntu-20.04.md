@@ -1,8 +1,19 @@
 # Installing LibreQoS on ProxMox with Ubuntu 20.04 LTS
+## Download Ubuntu Server 20.04 LTS
+Download the .ISO file from <a href="https://ubuntu.com/download/server">ubuntu.com/download/server</a> (Option 2: Manual server installation).
+Upload the ISO to ProxMox.
+Naviugating to Storage View in the top-left corner of the ProxMox web UI, click your node name, then local.
+From here, upload the ISO.
+![Upload ISO](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/uploadiso.png?raw=true "Upload ISO")
 ## Create the VM
 
 ![OS](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/os.png?raw=true "OS")
 ![HDD](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/hdd.png?raw=true "HDD")
+
+10GiB is a recommended minimum, mostly to ensure Ubuntu Server works optimally.
+LibreQoS itself is very small at <1MB.
+If storage is not a concern, using up to 32GiB of VM disk space is fine.
+
 ![CPU](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/cpu.png?raw=true "CPU")
 ![Memory](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/mem.png?raw=true "Memory")
 
