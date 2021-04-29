@@ -66,7 +66,16 @@ Then run
 sudo netplan apply
 ```
 ### Configure for your environment
-Modify the ispConfig.py
+From the ProxMox web UI, navigate to the LibreQoS Ubuntu VM, then open Hardware.
+Make note of the MAC address assigned to the two additional interfaces you added.
+Determine which ports will be used for the edge or core, and mark those interfaces with a label maker on the physical machine.
+From the command line of the LibreQoS Ubuntu VM, find the MAC address of the interfaces with
+```
+ip link
+```
+And note which interface corresponds to your edge/core. It will be needed for the steps below.
+
+#### Modify ispConfig.py
 * Set pipeBandwidthCapacityMbps to match the bandwidth in Mbps of your network's (presumably symmetrical) WAN Internet connection
 * Set interfaceA to the interface facing your core router (or bridged internal network if your network is bridged)
 * Set interfaceB to the interface facing your edge router
@@ -78,7 +87,7 @@ to allow the program to actually run the commands.
 ### Configure your clients
 * Modify the Shaper.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
 * Either an IPv4 or IPv6 address is required for each entry, and Hostname is recommended.
-![Shaper.conf](docs/isconfigscreenshot.png?raw=true "Shaper.conf")
+![Shaper.conf](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/isconfigscreenshot.png?raw=true "Shaper.conf")
 ## How to run LibreQoS
 ### One-Time Runs
 One-time runs show the response from the terminal for each filter rule applied, and can be very helpful for debugging and to make sure it is correctly configured.
