@@ -17,8 +17,8 @@ If storage is not a concern, using up to 32GiB of VM disk space is fine.
 
 ![CPU](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/cpu.png?raw=true "CPU")
 
-Set sockets to 1 and cores to the numebr of cores available to your ProxMox host (not threads, just cores).
-Performance may benefit from diabling hyperthreading in the BIOS of the server.
+Set sockets to 1 and cores to the number of cores available to your ProxMox host (not threads, just cores).
+Performance may benefit from disabling hyper-threading in the BIOS of the server.
 
 ![Memory](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/mem.png?raw=true "Memory")
 
@@ -124,7 +124,7 @@ sudo python3 ./LibreQoS.py
 ```
 ### Running as a service
 You can use the scheduled.py file to set the time of day you want the shapers to be refreshed at after the initial run.
-On linux distributions that use systemd, such as Ubuntu, we add the following to /etc/systemd/system/LibreQoS.service, replacing "/home/$USER/LibreQoSDirectory" with wherever you downloaded LibreQoS to:
+On Linux distributions that use systemd, such as Ubuntu, we add the following to /etc/systemd/system/LibreQoS.service, replacing "/home/$USER/LibreQoSDirectory" with wherever you downloaded LibreQoS to:
 ```
 [Unit]
 After=network.service
