@@ -1,10 +1,9 @@
 # Installing LibreQoS on ProxMox with Ubuntu 20.04 LTS
 ##Create the VM
-
-![OS](docs/guide/os.png?raw=true "OS")
-![HDD](docs/guide/hdd.png?raw=true "HDD")
-![CPU](docs/guide/cpu.png?raw=true "CPU")
-![Memory](docs/guide/mem.png?raw=true "Memory")
+![OS](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/os.png?raw=true "OS")
+![HDD](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/hdd.png?raw=true "HDD")
+![CPU](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/cpu.png?raw=true "CPU")
+![Memory](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/mem.png?raw=true "Memory")
 You can enable <a href="https://www.reddit.com/r/Proxmox/comments/asakcb/problem_with_ram_cache/">ballooning memory</a>  to allow freed up memory to be reclaimed by the hypervisor.
 ![Network](docs/guide/network.png?raw=true "Network")
 
