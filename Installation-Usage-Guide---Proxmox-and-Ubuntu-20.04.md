@@ -24,12 +24,14 @@ sudo apt-get install qemu-guest-agent
 ## Assign Edge/Core Network Interfaces
 
 In this case we have an <a href="https://www.fs.com/products/75602.html">Intel XL710-BM1</a> with 4 SFP+ ports.
+![Interfaces](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/interfaces.png?raw=true "Interfaces")
 
-```
-### VM Performance
-#### Memory use
+On the settings for the LibreQoS Ubuntu VM, add the two ProxMox bridge interfaces you will connect to your edge and core routers.
+Ensure firewall is unchecked for these interfaces, as that would limit performance.
 
-## How to run LibreQoS
+![Add Interface](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/addinterface.png?raw=true "Add Interface")
+![Add Interface](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/addinterface2.png?raw=true "Add Interface")
+
 ### Enable Offloading in Guest VM
 In many cases performance can benefit from enabling certain hardware offloading inside the guest VM. You create a script in the following directory with a name prefixed by a number to indicate load order e.g. /usr/lib/networkd-dispatcher/routable.d/10-enable-offloading - which is executable and owned by root. e.g.
 ```
@@ -73,10 +75,11 @@ Modify the ispConfig.py
 enableActualShellCommands = True
 ```
 to allow the program to actually run the commands.
-### Configure for your clients
+### Configure your clients
 * Modify the Shaper.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
 * Either an IPv4 or IPv6 address is required for each entry, and Hostname is recommended.
 ![Shaper.conf](docs/isconfigscreenshot.png?raw=true "Shaper.conf")
+## How to run LibreQoS
 ### One-Time Runs
 One-time runs show the response from the terminal for each filter rule applied, and can be very helpful for debugging and to make sure it is correctly configured.
 
