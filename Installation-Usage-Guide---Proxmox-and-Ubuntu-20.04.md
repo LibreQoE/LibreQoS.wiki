@@ -41,6 +41,13 @@ python3 -m pip install ipaddress schedule prettytable
 sudo python3 -m pip install ipaddress schedule prettytable
 sudo apt-get install qemu-guest-agent
 ```
+### Download LibreQoS
+Pick a directory to place LibreQoS, such as /home/$USER/LibreQoS/
+
+```
+cd /home/$USER/
+git clone https://github.com/rchac/LibreQoS.git
+```
 
 ## Assign Edge/Core Network Interfaces
 
