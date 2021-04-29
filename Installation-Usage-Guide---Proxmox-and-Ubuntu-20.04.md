@@ -1,0 +1,120 @@
+# Installing LibreQoS on ProxMox with Ubuntu 20.04 LTS
+##Create the VM
+
+![OS](docs/guide/os.png?raw=true "OS")
+![HDD](docs/guide/hdd.png?raw=true "HDD")
+![CPU](docs/guide/cpu.png?raw=true "CPU")
+![Memory](docs/guide/mem.png?raw=true "Memory")
+You can enable <a href="https://www.reddit.com/r/Proxmox/comments/asakcb/problem_with_ram_cache/">ballooning memory</a>  to allow freed up memory to be reclaimed by the hypervisor.
+![Network](docs/guide/network.png?raw=true "Network")
+
+##Install Ubuntu
+###Install Required Prerequisites
+```
+sudo apt update
+sudo apt install python3-pip
+python3 -m pip install ipaddress schedule prettytable
+sudo python3 -m pip install ipaddress schedule prettytable
+sudo apt-get install qemu-guest-agent
+```
+##Assign Edge/Core Network Interfaces
+
+In this case we have an <a href="https://www.fs.com/products/75602.html">Intel XL710-BM1</a> with 4 SFP+ ports.
+
+```
+### VM Performance
+#### Memory use
+
+## How to run LibreQoS
+### Enable Offloading in Guest VM
+In many cases performance can benefit from enabling certain hardware offloading inside the guest VM. You create a script in the following directory with a name prefixed by a number to indicate load order e.g. /usr/lib/networkd-dispatcher/routable.d/10-enable-offloading - which is executable and owned by root. e.g.
+```
+#!/bin/sh
+ethtool --offload [interfaceA] rx on tx on gso on tso on lro on sg on gro on
+ethtool --offload [interfaceB] rx on tx on gso on tso on lro on sg on gro on
+```
+
+### Add a bridge between in/out interfaces inside the Ubuntu VM
+Add a linux interface bridge - br0 - to the two dedicated interfaces.
+Find your existing .yaml file in /etc/netplan/ with
+```
+cd /etc/netplan/
+ls
+```
+Then edit the .yaml file there with
+```
+nano XX-cloud-init.yaml
+
+```
+with XX corresponding to the name of the existing file
+Editing the .yaml file, add:
+```
+bridges:
+    br0:
+      interfaces:
+           - eth4
+           - eth5
+```
+Then run
+```
+sudo netplan apply
+```
+### Configure for your environment
+Modify the ispConfig.py
+* Set pipeBandwidthCapacityMbps to match the bandwidth in Mbps of your network's (presumably symmetrical) WAN Internet connection
+* Set interfaceA to the interface facing your core router (or bridged internal network if your network is bridged)
+* Set interfaceB to the interface facing your edge router
+* Set
+```
+enableActualShellCommands = True
+```
+to allow the program to actually run the commands.
+### Configure for your clients
+* Modify the Shaper.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
+* Either an IPv4 or IPv6 address is required for each entry, and Hostname is recommended.
+![Shaper.conf](docs/isconfigscreenshot.png?raw=true "Shaper.conf")
+### One-Time Runs
+One-time runs show the response from the terminal for each filter rule applied, and can be very helpful for debugging and to make sure it is correctly configured.
+
+Cd to your preferred directory and download the latest release
+```
+git clone https://github.com/rchac/LibreQoS.git
+```
+* Modify setting parameters in ispConfig.py to suit your environment
+* For one-time runs, use
+```
+sudo python3 ./LibreQoS.py
+```
+### Running as a service
+You can use the scheduled.py file to set the time of day you want the shapers to be refreshed at after the initial run.
+On linux distributions that use systemd, such as Ubuntu, add the following to /etc/systemd/system/LibreQoS.service, replacing "/home/$USER/LibreQoSDirectory" with wherever you downloaded LibreQoS to:
+```
+[Unit]
+After=network.service
+
+[Service]
+WorkingDirectory=/home/$USER/LibreQoSDirectory
+ExecStart=/usr/bin/python3 /home/$USER/LibreQoSDirectory/scheduled.py
+Restart=always
+
+[Install]
+WantedBy=default.target
+```
+Then run
+```
+sudo systemctl daemon-reload
+sudo systemctl start LibreQoS.service
+```
+You can check the status of the service using
+```
+sudo systemctl status LibreQoS.service
+```
+You can restart the service to refresh any changes you've made to the Shaper.csv file by doing
+```
+sudo systemctl restart LibreQoS.service
+```
+### Statistics
+```
+python3 ./stats.py
+```
+![Stats](docs/stats.png?raw=true "Stats")
