@@ -61,13 +61,39 @@ Ensure firewall is unchecked for these interfaces, as that would limit performan
 ![Add Interface](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/addinterface2.png?raw=true "Add Interface")
 
 ### Enable Offloading in Guest VM
-In many cases performance can benefit from enabling certain hardware offloading inside the guest VM. You create a script in the following directory with a name prefixed by a number to indicate load order e.g. /usr/lib/networkd-dispatcher/routable.d/10-enable-offloading - which is executable and owned by root. e.g.
+In many cases latency can benefit from disabling certain hardware offloading features.
+You can create a bash script to disabled these offload features upon boot.
+```
+sudo nano /usr/local/sbin/offloadOff.sh
+```
+Enter the following
 ```
 #!/bin/sh
-ethtool --offload [interfaceA] rx on tx on gso on tso on lro on sg on gro on
-ethtool --offload [interfaceB] rx on tx on gso on tso on lro on sg on gro on
+ethtool --offload eth1 gso off tso off lro off sg off gro off
+ethtool --offload eth2 gso off tso off lro off sg off gro off
 ```
+And then create
+```
+sudo nano /etc/systemd/system/offloadOff.service
+```
+With the following
+```
+[Unit]
+After=network.service
 
+[Service]
+ExecStart=/usr/local/sbin/offloadOff.sh
+
+[Install]
+WantedBy=default.target
+```
+Then change permissions and enable the service with
+```
+sudo chmod 664 /etc/systemd/system/offloadOff.service
+sudo chmod 744 /usr/local/sbin/offloadOff.sh
+sudo systemctl daemon-reload
+sudo systemctl service enable offloadOff.service
+```
 ### Add a bridge between in/out interfaces inside the Ubuntu VM
 Add a linux interface bridge - br0 - to the two dedicated interfaces.
 Find your existing .yaml file in /etc/netplan/ with
@@ -131,14 +157,18 @@ sudo python3 ./LibreQoS.py
 ```
 ### Running as a service
 You can use the scheduled.py file to set the time of day you want the shapers to be refreshed at after the initial run.
-On Linux distributions that use systemd, such as Ubuntu, we add the following to /etc/systemd/system/LibreQoS.service, replacing "/home/$USER/LibreQoSDirectory" with wherever you downloaded LibreQoS to:
+On Linux distributions that use systemd, such as Ubuntu, we create
+```
+sudo nano /etc/systemd/system/LibreQoS.service
+```
+Then paste the text below, replacing "/home/$USER/LibreQoS" with wherever you downloaded LibreQoS to:
 ```
 [Unit]
 After=network.service
 
 [Service]
-WorkingDirectory=/home/$USER/LibreQoSDirectory
-ExecStart=/usr/bin/python3 /home/$USER/LibreQoSDirectory/scheduled.py
+WorkingDirectory=/home/$USER/LibreQoS
+ExecStart=/usr/bin/python3 /home/$USER/LibreQoS/scheduled.py
 Restart=always
 
 [Install]
@@ -146,7 +176,12 @@ WantedBy=default.target
 ```
 Then run
 ```
+sudo chmod 664 /etc/systemd/system/LibreQoS.service
 sudo systemctl daemon-reload
+sudo systemctl enable LibreQoS.service
+```
+You can start the service using
+```
 sudo systemctl start LibreQoS.service
 ```
 You can check the status of the service using
