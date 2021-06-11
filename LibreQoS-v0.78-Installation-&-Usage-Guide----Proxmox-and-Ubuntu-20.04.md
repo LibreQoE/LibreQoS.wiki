@@ -133,7 +133,6 @@ And note which interface corresponds to your edge/core. It will be needed for th
 * Set pipeBandwidthCapacityMbps to match the bandwidth in Mbps of your network's (presumably symmetrical) WAN Internet connection
 * Set interfaceA to the interface facing your core router (or bridged internal network if your network is bridged)
 * Set interfaceB to the interface facing your edge router
-* Set
 ```
 enableActualShellCommands = True
 ```
@@ -157,14 +156,18 @@ sudo python3 ./LibreQoS.py
 ```
 ### Running as a service
 You can use the scheduled.py file to set the time of day you want the shapers to be refreshed at after the initial run.
-On Linux distributions that use systemd, such as Ubuntu, we add the following to /etc/systemd/system/LibreQoS.service, replacing "/home/$USER/LibreQoSDirectory" with wherever you downloaded LibreQoS to:
+On Linux distributions that use systemd, such as Ubuntu, we create
+```
+sudo nano /etc/systemd/system/LibreQoS.service
+```
+Then paste the text below, replacing "/home/$USER/LibreQoS" with wherever you downloaded LibreQoS to:
 ```
 [Unit]
 After=network.service
 
 [Service]
-WorkingDirectory=/home/$USER/LibreQoSDirectory
-ExecStart=/usr/bin/python3 /home/$USER/LibreQoSDirectory/scheduled.py
+WorkingDirectory=/home/$USER/LibreQoS
+ExecStart=/usr/bin/python3 /home/$USER/LibreQoS/scheduled.py
 Restart=always
 
 [Install]
@@ -172,7 +175,12 @@ WantedBy=default.target
 ```
 Then run
 ```
+sudo chmod 664 /etc/systemd/system/LibreQoS.service
 sudo systemctl daemon-reload
+sudo systemctl enable LibreQoS.service
+```
+You can start the service using
+```
 sudo systemctl start LibreQoS.service
 ```
 You can check the status of the service using
