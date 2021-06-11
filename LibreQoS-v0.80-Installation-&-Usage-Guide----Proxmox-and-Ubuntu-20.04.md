@@ -142,7 +142,7 @@ to allow the program to actually run the commands.
 * Either an IPv4 or IPv6 address is required for each entry, and Hostname is recommended.
 ![Shaper.conf](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newShaperCsv.png?raw=true "Shaper.csv")
 * Modify the AccessPoints.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
-* AP name must match that used for clients in Shaper.csv
+* AP name must match that used for clients in Shaper.csv <br>
 ![Shaper.conf](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newAPcsv.png?raw=true "AccessPoints.csv")
 ## How to run LibreQoS
 ### One-Time Runs
