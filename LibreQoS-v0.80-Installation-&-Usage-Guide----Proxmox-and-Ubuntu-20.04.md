@@ -1,4 +1,4 @@
-# LibreQoS v0.78 Installation & Usage Guide  - Proxmox and Ubuntu 20.04 LTS
+# LibreQoS v0.80 Installation & Usage Guide  - Proxmox and Ubuntu 20.04 LTS
 ## Download Ubuntu Server 20.04 LTS
 Download the .ISO file from <a href="https://ubuntu.com/download/server">ubuntu.com/download/server</a> (Option 2: Manual server installation).
 Upload the ISO to ProxMox.
