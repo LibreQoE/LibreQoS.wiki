@@ -61,13 +61,39 @@ Ensure firewall is unchecked for these interfaces, as that would limit performan
 ![Add Interface](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/addinterface2.png?raw=true "Add Interface")
 
 ### Enable Offloading in Guest VM
-In many cases performance can benefit from enabling certain hardware offloading inside the guest VM. You create a script in the following directory with a name prefixed by a number to indicate load order e.g. /usr/lib/networkd-dispatcher/routable.d/10-enable-offloading - which is executable and owned by root. e.g.
+In many cases latency can benefit from disabling certain hardware offloading features.
+You can create a bash script to disabled these offload features upon boot.
+```
+sudo nano /usr/local/sbin/offloadOff.sh
+```
+Enter the following
 ```
 #!/bin/sh
-ethtool --offload [interfaceA] rx on tx on gso on tso on lro on sg on gro on
-ethtool --offload [interfaceB] rx on tx on gso on tso on lro on sg on gro on
+ethtool --offload eth1 gso off tso off lro off sg off gro off
+ethtool --offload eth2 gso off tso off lro off sg off gro off
 ```
+And then create
+```
+sudo nano /etc/systemd/system/offloadOff.service
+```
+With the following
+```
+[Unit]
+After=network.service
 
+[Service]
+ExecStart=/usr/local/sbin/offloadOff.sh
+
+[Install]
+WantedBy=default.target
+```
+Then change permissions and enable the service with
+```
+sudo chmod 664 /etc/systemd/system/offloadOff.service
+sudo chmod 744 /usr/local/sbin/offloadOff.sh
+sudo systemctl daemon-reload
+sudo systemctl service enable offloadOff.service
+```
 ### Add a bridge between in/out interfaces inside the Ubuntu VM
 Add a linux interface bridge - br0 - to the two dedicated interfaces.
 Find your existing .yaml file in /etc/netplan/ with
@@ -77,7 +103,7 @@ ls
 ```
 Then edit the .yaml file there with
 ```
-nano XX-cloud-init.yaml
+sudo nano XX-cloud-init.yaml
 ```
 with XX corresponding to the name of the existing file
 Editing the .yaml file, add:
