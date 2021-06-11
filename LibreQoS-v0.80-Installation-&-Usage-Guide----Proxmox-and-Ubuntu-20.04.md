@@ -103,7 +103,7 @@ ls
 ```
 Then edit the .yaml file there with
 ```
-nano XX-cloud-init.yaml
+sudo nano XX-cloud-init.yaml
 ```
 with XX corresponding to the name of the existing file
 Editing the .yaml file, add:
