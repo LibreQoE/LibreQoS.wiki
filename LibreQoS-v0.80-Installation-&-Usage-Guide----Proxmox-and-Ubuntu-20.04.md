@@ -72,7 +72,8 @@ Enter the following
 ethtool --offload eth1 gso off tso off lro off sg off gro off
 ethtool --offload eth2 gso off tso off lro off sg off gro off
 ```
-And then create
+Replace eth1 and eth2 with your two shaper interfaces (order doesn't matter).
+Then create
 ```
 sudo nano /etc/systemd/system/offloadOff.service
 ```
