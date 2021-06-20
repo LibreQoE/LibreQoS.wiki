@@ -128,7 +128,11 @@ From the command line of the LibreQoS Ubuntu VM, find the MAC address of the int
 ip link
 ```
 And note which interface corresponds to your edge/core. It will be needed for the steps below.
-
+### Install
+Cd to your preferred directory and download the latest release
+```
+git clone https://github.com/rchac/LibreQoS.git
+```
 ### Modify ispConfig.py
 * Set pipeBandwidthCapacityMbps to match the bandwidth in Mbps of your network's (presumably symmetrical) WAN Internet connection
 * Set interfaceA to the interface facing your core router (or bridged internal network if your network is bridged)
@@ -160,11 +164,6 @@ to allow the program to actually run the commands.
 ## How to run LibreQoS
 ### One-Time Runs
 One-time runs show the response from the terminal for each filter rule applied, and can be very helpful for debugging and to make sure it is correctly configured.
-
-Cd to your preferred directory and download the latest release
-```
-git clone https://github.com/rchac/LibreQoS.git
-```
 * Modify setting parameters in ispConfig.py to suit your environment
 * For one-time runs, use
 ```
