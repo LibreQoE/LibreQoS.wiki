@@ -138,12 +138,23 @@ enableActualShellCommands = True
 ```
 to allow the program to actually run the commands.
 ### Configure your clients
+* Clients are grouped by Access Point (AP), and shaped accordingly.
++-----------------------------------------------------------------------+
+| Entire Network                                                        |
++-----------------------+-----------------------+-----------------------+
+| AP A                  | AP B                  | AP C                  |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| Sub 1 | Sub 2 | Sub 3 | Sub 4 | Sub 5 | Sub 6 | Sub 7 | Sub 8 | Sub 9 |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+
 * Modify the Shaper.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
 * Either an IPv4 or IPv6 address is required for each entry, and Hostname is recommended.
-![Shaper.conf](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newShaperCsv.png?raw=true "Shaper.csv")
+* The shaper allows you to set minimum guaranteed, and maximum allowed bandwidth per subscriber.
+* Recommendation: set the min bandwidth to something like 25/10 and max to 1.15X advertised plan rate. For example for a customer with a 100/15Mbps plan, set their min to 25/10Mbps and max to 115/18Mbps. This way, when an AP hits its ceiling, users have any remaining AP capacity fairly distributed between them. If you have an AP oversubscribed and guarantee impossible minimum bandwidth minimums, the shaper for that AP will not be able to apply its ceiling, and you'll see packet loss as the AP hits 100% utilization. Let's say you have 4 customers on an AP, all with 100Mbps minimums, and that AP caps at 220Mbps. If all 4 customers initiate a large file download at the same time, their minimums will override the AP shaper, and the system will try to let 400Mbps through - not possible. Instead, use bandwidth maximums so the AP ceiling is always respected, even in unlikely high-demand scenarios. Ensure a reasonable minimum bandwidth such as 25/10Mbps for every subscriber, allowing them to utilize up to the maximum provided when AP utilization is below 100%. For customers with SLA contracts that guarantee them a minimum bandwidth, set their plan rate as the minimum bandwidth. That way when an AP approaches its ceiling, SLA customers will always get that amount.
+
+![Shaper.csv](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newShaperCsv.png?raw=true "Shaper.csv")
 * Modify the AccessPoints.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
 * AP name must match that used for clients in Shaper.csv <br>
-![Shaper.conf](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newAPcsv.png?raw=true "AccessPoints.csv")
+![AccessPoints.csv](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newAPcsv.png?raw=true "AccessPoints.csv")
 ## How to run LibreQoS
 ### One-Time Runs
 One-time runs show the response from the terminal for each filter rule applied, and can be very helpful for debugging and to make sure it is correctly configured.
