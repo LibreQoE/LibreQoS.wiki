@@ -139,6 +139,7 @@ enableActualShellCommands = True
 to allow the program to actually run the commands.
 ### Configure your clients
 * Clients are grouped by Access Point (AP), and shaped accordingly.
+```
 +-----------------------------------------------------------------------+
 | Entire Network                                                        |
 +-----------------------+-----------------------+-----------------------+
@@ -146,6 +147,7 @@ to allow the program to actually run the commands.
 +-------+-------+-------+-------+-------+-------+-------+-------+-------+
 | Sub 1 | Sub 2 | Sub 3 | Sub 4 | Sub 5 | Sub 6 | Sub 7 | Sub 8 | Sub 9 |
 +-------+-------+-------+-------+-------+-------+-------+-------+-------+
+```
 * Modify the Shaper.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
 * Either an IPv4 or IPv6 address is required for each entry, and Hostname is recommended.
 * The shaper allows you to set minimum guaranteed, and maximum allowed bandwidth per subscriber.
