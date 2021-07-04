@@ -80,8 +80,8 @@ sudo chmod 744 /usr/local/sbin/offloadOff.sh
 sudo systemctl daemon-reload
 sudo systemctl service enable offloadOff.service
 ```
-### Add a bridge between in/out interfaces inside the Ubuntu VM
-Add a linux interface bridge - br0 - to the two dedicated interfaces.
+### Add a bridge between edge/core interfaces, inside the Ubuntu VM
+From the Ubuntu VM, create a linux interface bridge - br0 - with the two shaping interfaces.
 Find your existing .yaml file in /etc/netplan/ with
 ```
 cd /etc/netplan/
@@ -100,6 +100,7 @@ bridges:
            - eth4
            - eth5
 ```
+Where eth4 and eth5 are your shaping interfaces.
 Then run
 ```
 sudo netplan apply
