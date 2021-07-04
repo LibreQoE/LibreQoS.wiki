@@ -129,7 +129,9 @@ sudo apt-get install qemu-guest-agent
 ```
 cd LibreQoS
 git submodule update --init
-cd /xdp-cpumap-tc/src/
+cd /xdp-cpumap-tc/
+git submodule update --init
+cd /src/
 make
 ```
 ### Modify ispConfig.py
