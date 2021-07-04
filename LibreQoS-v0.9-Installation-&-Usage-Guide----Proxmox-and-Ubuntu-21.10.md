@@ -208,10 +208,3 @@ You can restart the service to refresh any changes you've made to the Shaper.csv
 ```
 sudo systemctl restart LibreQoS.service
 ```
-### Statistics
-To show the top 20 shaped devices by packet loss, run
-```
-python3 ./stats.py
-```
-This can help to troubleshoot network performance bottlenecks and highlight possible areas of improvement.
-![Stats](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/stats.png?raw=true "Stats")
