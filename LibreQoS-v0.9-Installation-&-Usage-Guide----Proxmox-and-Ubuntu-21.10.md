@@ -1,6 +1,7 @@
 # LibreQoS v0.9 Installation & Usage Guide  - Proxmox and Ubuntu 21.10
 ## Download Ubuntu Server 21.10
-Download "impish-live-server-amd64.iso" from <a href="https://cdimage.ubuntu.com/ubuntu-server/daily-live/current/">cdimage.ubuntu.com/ubuntu-server/daily-live/current/</a>
+Download "impish-live-server-amd64.iso" from <a href="https://cdimage.ubuntu.com/ubuntu-server/daily-live/current/">cdimage.ubuntu.com/ubuntu-server/daily-live/current/</a>. This is a daily build of the upcoming Ubuntu Server release, which uses Linux kernel version 5.14. Linux 5.14 includes <a href="https://www.spinics.net/lists/bpf/msg42260.html">this patch</a>, which allows XDP-CPUMAP-TC to use generic XDP and operate within a VM environment. Please understand that these daily builds are not completely stable for all uses, and may have bugs.
+
 Upload the ISO to ProxMox.
 Navigating to Storage View in the top-left corner of the ProxMox web UI, click your node name, then local.
 From here, upload the ISO.
