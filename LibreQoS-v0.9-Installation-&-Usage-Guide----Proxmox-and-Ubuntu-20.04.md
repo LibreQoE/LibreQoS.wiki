@@ -43,7 +43,7 @@ Ensure firewall is unchecked for these interfaces, as that would limit performan
 Under Advanced, set Multiqueue to the number of cores on your server's CPU. This will allow multiple queues to feed into the CPU threads, and improve performance substantially.
 
 ![Add Interface](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/addinterface.png?raw=true "Add Interface")
-![Add Interface](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/addinterface2.png?raw=true "Add Interface")
+![Add Interface](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/addinterfaceAdv.png?raw=true "Add Interface")
 
 ### Disable Offloading in Guest VM
 In many cases latency can benefit from disabling certain hardware offloading features.
