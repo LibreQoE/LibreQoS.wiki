@@ -55,9 +55,10 @@ sudo nano /usr/local/sbin/offloadOff.sh
 Enter the following
 ```
 #!/bin/sh
-ethtool --offload eth1 gso off tso off lro off sg off gro off
-ethtool --offload eth2 gso off tso off lro off sg off gro off
+ethtool --offload eth1 rx off tx off gso off tso off lro off sg off gro off
+ethtool --offload eth2 rx off tx off gso off tso off lro off sg off gro off
 ```
+We disable some of these offloading features because <a href="https://www.spinics.net/lists/xdp-newbies/msg01655.html">xdp doesn't support them quite yet</a>. Leaving them on may break things.
 Replace eth1 and eth2 with your two shaper interfaces (order doesn't matter).
 Then create
 ```
