@@ -51,7 +51,7 @@ Under Advanced, set Multiqueue to the number of cores on your server's CPU. This
 ![Add Interface](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/addinterfaceAdv.png?raw=true "Add Interface")
 
 ### Disable Offloading in Guest VM
-In many cases latency can benefit from disabling certain hardware offloading features.
+We need to disable certain hardware offloading features, as they break XDP, used by XDP-CPUMAP-TC to send traffic to appropriate CPUs.
 You can create a bash script to disabled these offload features upon boot.
 ```
 sudo nano /usr/local/sbin/offloadOff.sh
