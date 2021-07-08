@@ -84,6 +84,7 @@ sudo chmod 664 /etc/systemd/system/offloadOff.service
 sudo chmod 744 /usr/local/sbin/offloadOff.sh
 sudo systemctl daemon-reload
 sudo systemctl service enable offloadOff.service
+sudo reboot
 ```
 ### Add a bridge between edge/core interfaces, inside the Ubuntu VM
 From the Ubuntu VM, create a linux interface bridge - br0 - with the two shaping interfaces.
