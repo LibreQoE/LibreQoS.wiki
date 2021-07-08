@@ -1,4 +1,8 @@
 # LibreQoS v0.9 Installation & Usage Guide  - Proxmox and Ubuntu 21.10
+## Install Proxmox version 7
+[https://www.proxmox.com/en/news/press-releases/proxmox-virtual-environment-7-0](https://www.proxmox.com/en/news/press-releases/proxmox-virtual-environment-7-0)
+Version 7 has a newer kernel version and is noticeably more responsive with XDP-CPUMAP-TC.
+
 ## Download Ubuntu Server 21.10
 Download "impish-live-server-amd64.iso" from <a href="https://cdimage.ubuntu.com/ubuntu-server/daily-live/current/">cdimage.ubuntu.com/ubuntu-server/daily-live/current/</a>. This is a daily build of the upcoming Ubuntu Server release, which uses Linux kernel version 5.14. Linux 5.14 includes <a href="https://www.spinics.net/lists/bpf/msg42260.html">this patch</a>, which allows XDP-CPUMAP-TC to use generic XDP and operate within a VM environment. Please understand that these daily builds are not completely stable for all uses, and may have bugs.
 
