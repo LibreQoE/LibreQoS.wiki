@@ -141,7 +141,7 @@ cd /src/
 make
 ```
 ### Modify ispConfig.py
-* Set pipeBandwidthCapacityMbps to match the bandwidth in Mbps of your network's (presumably symmetrical) WAN Internet connection
+* Set upstreamBandwidthCapacityDownloadMbps and upstreamBandwidthCapacityUploadMbps to match the bandwidth in Mbps of your network's upstream / WAN internet connection
 * Set interfaceA to the interface facing your core router (or bridged internal network if your network is bridged)
 * Set interfaceB to the interface facing your edge router
 ```
