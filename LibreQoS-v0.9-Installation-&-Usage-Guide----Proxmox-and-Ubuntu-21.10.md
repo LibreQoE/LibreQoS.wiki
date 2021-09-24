@@ -97,7 +97,8 @@ Then edit the .yaml file there with
 ```
 sudo nano XX-cloud-init.yaml
 ```
-with XX corresponding to the name of the existing file
+with XX corresponding to the name of the existing file.
+
 Editing the .yaml file, we need to define the shaping interfaces (here, ens19 and ens20) and add the bridge with those two interfaces. Assuming your interfaces are ens18, ens19, and ens20, here is what your file might look like:
 ```
 # This is the network config written by 'subiquity'
