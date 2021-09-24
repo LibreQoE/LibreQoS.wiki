@@ -98,15 +98,35 @@ Then edit the .yaml file there with
 sudo nano XX-cloud-init.yaml
 ```
 with XX corresponding to the name of the existing file
-Editing the .yaml file, add:
+Editing the .yaml file, we need to define the shaping interfaces (here, ens19 and ens20) and add the bridge with those two interfaces. Assuming your interfaces are ens18, ens19, and ens20, here is what your file might look like:
 ```
-bridges:
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens18:
+      addresses:
+      - 10.0.0.12/24
+      routes:
+      - to: default
+        via: 10.0.0.1
+      nameservers:
+        addresses:
+        - 1.1.1.1
+        - 8.8.8.8
+        search: []
+    ens19:
+      dhcp4: no
+    ens20:
+      dhcp4: no
+  version: 2
+  bridges:
     br0:
       interfaces:
-           - eth4
-           - eth5
+        - ens19
+        - ens20
 ```
-Where eth4 and eth5 are your shaping interfaces.
+Make sure to replace 10.0.0.12/24 with your LibreQoS VM's address and subnet, and to replace the default gateway 10.0.0.1 with whatever your default gateway is.
+
 Then run
 ```
 sudo netplan apply
