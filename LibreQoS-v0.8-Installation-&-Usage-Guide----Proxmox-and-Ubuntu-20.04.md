@@ -235,3 +235,6 @@ python3 ./stats.py
 ```
 This can help to troubleshoot network performance bottlenecks and highlight possible areas of improvement.
 ![Stats](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/stats.png?raw=true "Stats")
+
+## Common Issue - Program Running, But Traffic Not Shaping
+In ispConfig.py, make sure the edge and core interfaces correspond to correctly to the edge and core. Try swapping the interfaces to see if shaping starts to work.
