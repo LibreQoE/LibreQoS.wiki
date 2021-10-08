@@ -235,4 +235,4 @@ You can restart the service to refresh any changes you've made to the Shaper.csv
 sudo systemctl restart LibreQoS.service
 ```
 ## Common Issue - Program Running, But Traffic Not Shaping
-In ispConfig.py, make sure the edge and core interfaces correspond to correctly to the edge and core. Try swapping the interfaces to see if shaping starts to work.
+In ispConfig.py, make sure the edge and core interfaces correspond to correctly to the edge and core. Try swapping the interfaces, then restart the service (sudo systemctl restart LibreQoS.service) to see if shaping starts to work.
