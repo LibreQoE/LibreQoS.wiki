@@ -1,7 +1,4 @@
-# LibreQoS v0.9 Installation & Usage Guide  - Proxmox and Ubuntu 21.10
-## Install Proxmox version 7
-[https://www.proxmox.com/en/news/press-releases/proxmox-virtual-environment-7-0](https://www.proxmox.com/en/news/press-releases/proxmox-virtual-environment-7-0)
-Version 7 has a newer kernel version and is noticeably more responsive with XDP-CPUMAP-TC.
+# LibreQoS v0.9 Installation & Usage Guide  - Physical Server and Ubuntu 21.04
 
 ## Download Ubuntu Server 21.04
 Download Ubuntu Server 21.04 from <a href="https://ubuntu.com/download/server/step2">https://ubuntu.com/download/server/step2</a>. This release uses Linux kernel version 5.11. Linux 5.11 includes patches which allow us to make use of XDP-CPUMAP-TC.
