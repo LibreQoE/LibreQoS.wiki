@@ -1,7 +1,7 @@
-# LibreQoS v0.9 Installation & Usage Guide  - Physical Server and Ubuntu 21.04
+# LibreQoS v0.9 Installation & Usage Guide  - Physical Server and Ubuntu 21.10
 
-## Download Ubuntu Server 21.04
-Download Ubuntu Server 21.04 from <a href="https://ubuntu.com/download/server/step2">https://ubuntu.com/download/server/step2</a>. This release uses Linux kernel version 5.11. Linux 5.11 includes patches which allow us to make use of XDP-CPUMAP-TC.
+## Download Ubuntu Server 21.10
+Download Ubuntu Server 21.10 from <a href="https://ubuntu.com/download/server">https://ubuntu.com/download/server</a>. This release uses Linux kernel version 5.13. Kernel 5.11 or greater is required, as 5.11 includes patches which allow us to make use of XDP-CPUMAP-TC.
 
 ## Install Ubuntu
 Boot Ubuntu Server from USB.
