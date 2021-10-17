@@ -4,7 +4,7 @@
 Version 7 has a newer kernel version and is noticeably more responsive with XDP-CPUMAP-TC.
 
 ## Download Ubuntu Server 21.10
-Download "impish-live-server-amd64.iso" from <a href="https://cdimage.ubuntu.com/ubuntu-server/daily-live/current/">cdimage.ubuntu.com/ubuntu-server/daily-live/current/</a>. This is a daily build of the upcoming Ubuntu Server release, which uses Linux kernel version 5.14. Linux 5.14 includes <a href="https://www.spinics.net/lists/bpf/msg42260.html">this patch</a>, which allows XDP-CPUMAP-TC to use generic XDP and operate within a VM environment. Please understand that these daily builds are not completely stable for all uses, and may have bugs.
+Download Ubuntu Server 21.10 from <a href="https://ubuntu.com/download/server">https://ubuntu.com/download/server</a>.
 
 Upload the ISO to ProxMox.
 Navigating to Storage View in the top-left corner of the ProxMox web UI, click your node name, then local.
@@ -36,6 +36,9 @@ From the ProxMox Web UI, double click your LibreQoS Ubuntu VM to open a console 
 Follow the steps to install Ubuntu Server.
 On the Networking settings step, it is recommended to assign a static IP address.
 Ensure SSH server is enabled so you can more easily log into the VM later.
+
+## Upgrade Kernel
+<a href="https://9to5linux.com/how-to-install-linux-kernel-5-14-on-ubuntu-and-linux-mint">Install Linux kernel version 5.14</a>. Linux 5.14 includes <a href="https://www.spinics.net/lists/bpf/msg42260.html">this patch</a>, which allows XDP-CPUMAP-TC to use generic XDP and operate optimally within a VM guest.
 
 ## Assign Edge/Core Network Interfaces
 
