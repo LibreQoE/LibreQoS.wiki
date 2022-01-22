@@ -151,7 +151,9 @@ to allow the program to actually run the commands.
 ![Shaper.csv](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newShaperCsv.png?raw=true "Shaper.csv")
 * Modify the AccessPoints.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
 * AP name must match that used for clients in Shaper.csv <br>
-![AccessPoints.csv](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newAPcsv.png?raw=true "AccessPoints.csv")
+![AccessPoints.csv](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/accesspointCSVnew.png?raw=true "AccessPoints.csv")
+* Modify the Sites.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
+![siteCSV.png](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/siteCSV.png?raw=true "Sites.csv")
 ## How to run LibreQoS
 ### One-Time Runs
 One-time runs show the response from the terminal for each filter rule applied, and can be very helpful for debugging and to make sure it is correctly configured.
