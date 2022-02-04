@@ -104,6 +104,7 @@ sudo apt-get install qemu-guest-agent
 ### Install and compile XDP-CPUMAP-TC
 ```
 cd LibreQoS
+cd v0.9
 git submodule update --init
 cd /xdp-cpumap-tc/
 git submodule update --init
@@ -158,8 +159,8 @@ Then paste the text below, replacing "/home/$USER/LibreQoS" with wherever you do
 After=network.service
 
 [Service]
-WorkingDirectory=/home/$USER/LibreQoS
-ExecStart=/usr/bin/python3 /home/$USER/LibreQoS/scheduled.py
+WorkingDirectory=/home/$USER/LibreQoS/v0.9
+ExecStart=/usr/bin/python3 /home/$USER/LibreQoS/v0.9/scheduled.py
 Restart=always
 
 [Install]
