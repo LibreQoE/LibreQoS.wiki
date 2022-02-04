@@ -99,11 +99,11 @@ sudo apt update
 sudo apt install python3-pip clang gcc llvm libelf-dev
 python3 -m pip install ipaddress schedule prettytable
 sudo python3 -m pip install ipaddress schedule prettytable
-sudo apt-get install qemu-guest-agent
 ```
 ### Install and compile XDP-CPUMAP-TC
 ```
 cd LibreQoS
+cd v1.0
 git submodule update --init
 cd /xdp-cpumap-tc/
 git submodule update --init
@@ -174,8 +174,8 @@ Then paste the text below, replacing "/home/$USER/LibreQoS" with wherever you do
 After=network.service
 
 [Service]
-WorkingDirectory=/home/$USER/LibreQoS
-ExecStart=/usr/bin/python3 /home/$USER/LibreQoS/scheduled.py
+WorkingDirectory=/home/$USER/LibreQoS/v1.0
+ExecStart=/usr/bin/python3 /home/$USER/LibreQoS/v1.0/scheduled.py
 Restart=always
 
 [Install]
