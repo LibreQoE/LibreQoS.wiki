@@ -47,6 +47,7 @@ Pick a directory to place LibreQoS, such as /home/$USER/LibreQoS/
 ```
 cd /home/$USER/
 git clone https://github.com/rchac/LibreQoS.git
+cd LibreQoS/v0.8/
 ```
 
 ## Assign Edge/Core Network Interfaces
