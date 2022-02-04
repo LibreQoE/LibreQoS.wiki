@@ -99,17 +99,17 @@ sudo apt update
 sudo apt install python3-pip clang gcc llvm libelf-dev
 python3 -m pip install ipaddress schedule prettytable
 sudo python3 -m pip install ipaddress schedule prettytable
-sudo apt-get install qemu-guest-agent
 ```
 ### Install and compile XDP-CPUMAP-TC
 ```
-cd LibreQoS
-cd v0.9
+cd LibreQoS/v0.9/
 git submodule update --init
 cd /xdp-cpumap-tc/
 git submodule update --init
 cd /src/
 make
+cd ..
+cd ..
 ```
 ### Modify ispConfig.py
 * Set upstreamBandwidthCapacityDownloadMbps and upstreamBandwidthCapacityUploadMbps to match the bandwidth in Mbps of your network's upstream / WAN internet connection
