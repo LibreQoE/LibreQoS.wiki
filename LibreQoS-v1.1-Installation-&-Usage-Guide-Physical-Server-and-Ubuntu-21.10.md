@@ -97,8 +97,8 @@ Cd to your preferred directory and download the latest release
 git clone https://github.com/rchac/LibreQoS.git
 sudo apt update
 sudo apt install python3-pip clang gcc llvm libelf-dev
-python3 -m pip install ipaddress schedule
-sudo python3 -m pip install ipaddress schedule
+python3 -m pip install ipaddress schedule 'influxdb-client[ciso8601]'
+sudo python3 -m pip install ipaddress schedule 'influxdb-client[ciso8601]'
 ```
 ### Install and compile XDP-CPUMAP-TC
 ```
@@ -143,6 +143,7 @@ to allow the program to actually run the commands.
 
 ## Install InfluxDB for graphing
 <a href="https://docs.influxdata.com/influxdb/v2.1/install/?t=Linux">InfluxDB installation docs</a>
+Install pping from <a href="https://github.com/pollere/pping">https://github.com/pollere/pping</a>
 
 ## How to run LibreQoS
 ### One-Time Runs
