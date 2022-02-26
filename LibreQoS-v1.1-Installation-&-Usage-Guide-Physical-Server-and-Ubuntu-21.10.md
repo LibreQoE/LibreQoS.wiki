@@ -97,8 +97,8 @@ Cd to your preferred directory and download the latest release
 git clone https://github.com/rchac/LibreQoS.git
 sudo apt update
 sudo apt install python3-pip clang gcc llvm libelf-dev
-python3 -m pip install ipaddress schedule 'influxdb-client[ciso8601]'
-sudo python3 -m pip install ipaddress schedule 'influxdb-client[ciso8601]'
+python3 -m pip install ipaddress schedule 'influxdb-client[ciso8601]' requests
+sudo python3 -m pip install ipaddress schedule 'influxdb-client[ciso8601]' requests
 ```
 ### Install and compile XDP-CPUMAP-TC
 ```
