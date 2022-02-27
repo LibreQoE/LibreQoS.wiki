@@ -130,9 +130,25 @@ make
 ```
 
 ### Install InfluxDB
-<a href="https://docs.influxdata.com/influxdb/v2.1/install/?t=Linux">InfluxDB installation docs</a>
+```
+wget https://dl.influxdata.com/influxdb/releases/influxdb2-2.1.1-xxx.deb
+sudo dpkg -i influxdb2-2.1.1-xxx.deb
+sudo service influxdb start
+```
+Restart your system
+```
+restart
+```
+Check to ensure influxdb is running properly. Should show "Active: active" with green dot.
+```
+sudo service influxdb status
+```
 
 ### Modify ispConfig.py
+```
+cd /home/$USER/LibreQoS/v1.1/
+nano ispConfig.py
+```
 * Set upstreamBandwidthCapacityDownloadMbps and upstreamBandwidthCapacityUploadMbps to match the bandwidth in Mbps of your network's upstream / WAN internet connection
 * Set defaultClassCapacityDownloadMbps and defaultClassCapacityUploadMbps to match the bandwidth in Mbps of your network's upstream / WAN internet connection
 * Set interfaceA to the interface facing your core router (or bridged internal network if your network is bridged)
