@@ -160,7 +160,7 @@ nano ispConfig.py
 enableActualShellCommands = True
 ```
 to allow the program to actually run the commands.
-### Configure your clients
+### Configure your network topology and clients
 ```
 +-----------------------------------------------------------------------+
 | Entire Network                                                        |
@@ -178,7 +178,8 @@ to allow the program to actually run the commands.
 * Modify the Shaper.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
 * An IPv4 address and Hostname is is required for each entry.
 * The shaper allows you to set minimum guaranteed, and maximum allowed bandwidth per subscriber.
-* Recommendation: set the min bandwidth to something like 25/10 and max to 1.15X advertised plan rate. For example for a customer with a 100/15Mbps plan, set their min to 25/10Mbps and max to 115/18Mbps. This way, when an AP hits its ceiling, users have any remaining AP capacity fairly distributed between them. This is to avoid a scenario where you have an AP oversubscribed and guarantee impossible minimum bandwidth minimums, because then the shaper for that AP will not be able to apply its ceiling, and you'll see packet loss as the AP hits 100% utilization. In such a scenario, if you had 4 customers on an AP, all with 100Mbps minimums, and that AP caps at 220Mbps - those 4 customers could initiate a large file download at the same time, and their minimums would override the AP shaper, forcing the system to let 400Mbps through (not possible). Instead, use bandwidth minimums and maximums, so the AP ceiling is always respected, even in unlikely high-demand scenarios. Ensure a reasonable minimum bandwidth such as 25/10Mbps for every subscriber, allowing them to utilize up to the maximum provided when AP utilization is below 100%. For customers with SLA contracts that guarantee them a minimum bandwidth, set their plan rate as the minimum bandwidth. That way when an AP approaches its ceiling, SLA customers will always get that amount.
+* Recommendation: set the min bandwidth to something like 25/10 and max to 1.15X advertised plan rate.
+    * For example, for a customer with a 100/15Mbps plan, set their min to 25/10Mbps and max to 115/18Mbps. This way, when an AP hits its ceiling, users have any remaining AP capacity fairly distributed between them. This is to avoid a scenario where you have an AP oversubscribed and guarantee impossible minimum bandwidth minimums, because then the shaper for that AP will not be able to apply its ceiling, and you'll see packet loss as the AP hits 100% utilization. In such a scenario, if you had 4 customers on an AP, all with 100Mbps minimums, and that AP caps at 220Mbps - those 4 customers could initiate a large file download at the same time, and their minimums would override the AP shaper, forcing the system to let 400Mbps through (not possible). Instead, use bandwidth minimums and maximums, so the AP ceiling is always respected, even in unlikely high-demand scenarios. Ensure a reasonable minimum bandwidth such as 25/10Mbps for every subscriber, allowing them to utilize up to the maximum provided when AP utilization is below 100%. For customers with SLA contracts that guarantee them a minimum bandwidth, set their plan rate as the minimum bandwidth. That way when an AP approaches its ceiling, SLA customers will always get that amount.
 
 ![Shaper.csv](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newShaperCsv.png?raw=true "Shaper.csv")
 
