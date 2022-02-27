@@ -144,6 +144,8 @@ Check to ensure influxdb is running properly. Should show "Active: active" with 
 ```
 sudo service influxdb status
 ```
+Check that Web UI is running:
+http://SERVER_IP_ADDRESS:8086
 
 ### Modify ispConfig.py
 ```
