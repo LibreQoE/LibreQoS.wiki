@@ -144,7 +144,7 @@ Check to ensure influxdb is running properly. Should show "Active: active" with 
 ```
 sudo service influxdb status
 ```
-Check that Web UI is running:
+Check that Web UI is running:<br>
 http://SERVER_IP_ADDRESS:8086
 
 ### Modify ispConfig.py
@@ -172,10 +172,9 @@ to allow the program to actually run the commands.
 | Sub 1 | Sub 2 |       |                       |       | Sub 8 | Sub 9 |
 +-------+-------+-------+-----------------------+-------+-------+-------+
 ```
-* You will want to use scp or sftp to access files from your LibreQoS server, for easier file editing. Here's how to access via scp or sftp using an [Ubuntu](https://www.addictivetips.com/ubuntu-linux-tips/sftp-server-ubuntu/) or [https://winscp.net/eng/index.php](Windows) machine.<br>
-* Modify the network.json file using your preferred JSON editor (Geany for example) following the template.<br>
-* Parent node name must match that used for clients in Shaper.csv <br>
-
+* You will want to use scp or sftp to access files from your LibreQoS server, for easier file editing. Here's how to access via scp or sftp using an [Ubuntu](https://www.addictivetips.com/ubuntu-linux-tips/sftp-server-ubuntu/) or [Windows](https://winscp.net/eng/index.php) machine.
+* Modify the network.json file using your preferred JSON editor (Geany for example), following the template.
+* Parent node name must match that used for clients in Shaper.csv 
 * Modify the Shaper.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
 * An IPv4 address and Hostname is is required for each entry.
 * The shaper allows you to set minimum guaranteed, and maximum allowed bandwidth per subscriber.
