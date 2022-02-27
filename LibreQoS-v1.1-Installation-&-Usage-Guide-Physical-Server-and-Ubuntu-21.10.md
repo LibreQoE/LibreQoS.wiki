@@ -94,6 +94,7 @@ sudo netplan apply
 ### Install LibreQoS and dependencies
 Cd to your preferred directory and download the latest release
 ```
+cd /home/$USER/
 git clone https://github.com/rchac/LibreQoS.git
 sudo apt update
 sudo apt install python3-pip clang gcc llvm libelf-dev
@@ -110,6 +111,28 @@ git submodule update --init
 cd /src/
 make
 ```
+
+### Install PPing + libtins
+```
+cd /home/$USER/LibreQoS/v1.1
+git clone https://github.com/pollere/pping.git
+cd pping
+git clone https://github.com/mfontanini/libtins.git
+cd libtins
+mkdir build
+cd build
+cmake ../ -DLIBTINS_BUILD_SHARED=0 -DLIBTINS_ENABLE_CXX11=1 \
+ -DLIBTINS_ENABLE_ACK_TRACKER=0 -DLIBTINS_ENABLE_WPA2=0 \
+ -DCMAKE_INSTALL_PREFIX=`dirname $PWD`
+make
+make install
+cd /home/$USER/LibreQoS/v1.1/pping/
+make
+```
+
+### Install InfluxDB
+<a href="https://docs.influxdata.com/influxdb/v2.1/install/?t=Linux">InfluxDB installation docs</a>
+
 ### Modify ispConfig.py
 * Set upstreamBandwidthCapacityDownloadMbps and upstreamBandwidthCapacityUploadMbps to match the bandwidth in Mbps of your network's upstream / WAN internet connection
 * Set defaultClassCapacityDownloadMbps and defaultClassCapacityUploadMbps to match the bandwidth in Mbps of your network's upstream / WAN internet connection
@@ -140,10 +163,6 @@ to allow the program to actually run the commands.
 ![Shaper.csv](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newShaperCsv.png?raw=true "Shaper.csv")
 * Modify the network.json file using your preferred JSON editor (Geany for example) following the template.
 * Parent node name must match that used for clients in Shaper.csv <br>
-
-## Install InfluxDB for graphing
-<a href="https://docs.influxdata.com/influxdb/v2.1/install/?t=Linux">InfluxDB installation docs</a>
-Install pping from <a href="https://github.com/pollere/pping">https://github.com/pollere/pping</a>
 
 ## How to run LibreQoS
 ### One-Time Runs
