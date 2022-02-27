@@ -145,7 +145,12 @@ Check to ensure influxdb is running properly. Should show "Active: active" with 
 sudo service influxdb status
 ```
 Check that Web UI is running:<br>
+```
 http://SERVER_IP_ADDRESS:8086
+```
+Import Dashboard
+* Boards > Create Dashboard > Import Dashboard
+Then upload the file "influxDBdashboardTemplate.json" to InfluxDB.
 
 ### Modify ispConfig.py
 ```
