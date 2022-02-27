@@ -118,6 +118,7 @@ git clone https://github.com/pollere/pping.git
 cd pping
 git clone https://github.com/mfontanini/libtins.git
 cd libtins
+sudo apt-get install libpcap-dev libssl-dev cmake
 mkdir build
 cd build
 cmake ../ -DLIBTINS_BUILD_SHARED=0 -DLIBTINS_ENABLE_CXX11=1 \
