@@ -9,7 +9,7 @@ Follow the steps to install Ubuntu Server.
 On the Networking settings step, it is recommended to assign a static IP address.
 Ensure SSH server is enabled so you can more easily log into the server later.
 
-## Disable Offloading in Guest VM
+## Disable Offloading
 We need to disable certain hardware offloading features, as they break XDP, used by XDP-CPUMAP-TC to send traffic to appropriate CPUs.
 You can create a bash script to disabled these offload features upon boot.
 ```
@@ -103,8 +103,7 @@ sudo python3 -m pip install ipaddress schedule 'influxdb-client[ciso8601]' reque
 ```
 ### Install and compile XDP-CPUMAP-TC
 ```
-cd LibreQoS
-cd v1.1
+cd /home/$USER/LibreQoS/v1.1
 git submodule update --init
 cd /xdp-cpumap-tc/
 git submodule update --init
