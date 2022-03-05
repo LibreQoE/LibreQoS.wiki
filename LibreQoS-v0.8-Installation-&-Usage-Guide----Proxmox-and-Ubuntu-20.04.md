@@ -94,7 +94,7 @@ Then change permissions and enable the service with
 sudo chmod 664 /etc/systemd/system/offloadOff.service
 sudo chmod 744 /usr/local/sbin/offloadOff.sh
 sudo systemctl daemon-reload
-sudo systemctl service enable offloadOff.service
+sudo systemctl enable offloadOff.service
 ```
 ### Add a bridge between in/out interfaces inside the Ubuntu VM
 Find your existing .yaml file in /etc/netplan/ with
