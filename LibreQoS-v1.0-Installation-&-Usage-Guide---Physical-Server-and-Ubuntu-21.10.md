@@ -105,9 +105,9 @@ sudo python3 -m pip install ipaddress schedule prettytable
 cd LibreQoS
 cd v1.0
 git submodule update --init
-cd /xdp-cpumap-tc/
+cd xdp-cpumap-tc/
 git submodule update --init
-cd /src/
+cd src/
 make
 ```
 ### Modify ispConfig.py
