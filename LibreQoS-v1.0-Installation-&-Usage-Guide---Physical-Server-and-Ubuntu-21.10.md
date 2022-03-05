@@ -42,7 +42,7 @@ Then change permissions and enable the service with
 sudo chmod 664 /etc/systemd/system/offloadOff.service
 sudo chmod 744 /usr/local/sbin/offloadOff.sh
 sudo systemctl daemon-reload
-sudo systemctl service enable offloadOff.service
+sudo systemctl enable offloadOff.service
 sudo reboot
 ```
 ## Add a bridge between edge/core interfaces
