@@ -198,7 +198,7 @@ On Linux distributions that use systemd, such as Ubuntu, we create
 ```
 sudo nano /etc/systemd/system/LibreQoS.service
 ```
-Then paste the text below, replacing "/home/$USER/LibreQoS" with wherever you downloaded LibreQoS to:
+Then paste the text below, replacing "/home/$USER/LibreQoS" with wherever you downloaded LibreQoS to. Be sure to replace $USER with your actual username, because otherwise when the root user executes it, it will look in the wrong directory.
 ```
 [Unit]
 After=network.service
