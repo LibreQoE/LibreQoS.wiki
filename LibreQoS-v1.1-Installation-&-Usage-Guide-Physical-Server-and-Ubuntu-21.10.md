@@ -94,26 +94,26 @@ sudo netplan apply
 ### Install LibreQoS and dependencies
 Cd to your preferred directory and download the latest release
 ```
-cd /home/$USER/
+cd home/$USER/
 git clone https://github.com/rchac/LibreQoS.git
 sudo apt update
 sudo apt install python3-pip clang gcc llvm libelf-dev
-python3 -m pip install ipaddress schedule 'influxdb-client[ciso8601]' requests
-sudo python3 -m pip install ipaddress schedule 'influxdb-client[ciso8601]' requests
+python3 -m pip install ipaddress schedule influxdb-client requests
+sudo python3 -m pip install ipaddress schedule influxdb-client requests
 ```
 ### Install and compile XDP-CPUMAP-TC
 ```
-cd /home/$USER/LibreQoS/v1.1
+cd home/$USER/LibreQoS/v1.1
 git submodule update --init
-cd /xdp-cpumap-tc/
+cd xdp-cpumap-tc/
 git submodule update --init
-cd /src/
+cd src/
 make
 ```
 
 ### Install PPing + libtins
 ```
-cd /home/$USER/LibreQoS/v1.1
+cd home/$USER/LibreQoS/v1.1
 git clone https://github.com/pollere/pping.git
 cd pping
 git clone https://github.com/mfontanini/libtins.git
@@ -126,7 +126,7 @@ cmake ../ -DLIBTINS_BUILD_SHARED=0 -DLIBTINS_ENABLE_CXX11=1 \
  -DCMAKE_INSTALL_PREFIX=`dirname $PWD`
 make
 make install
-cd /home/$USER/LibreQoS/v1.1/pping/
+cd home/$USER/LibreQoS/v1.1/pping/
 make
 ```
 
