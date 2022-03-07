@@ -113,7 +113,7 @@ make
 
 ### Install PPing + libtins
 ```
-cd home/$USER/LibreQoS/v1.1
+cd /home/$USER/LibreQoS/v1.1
 git clone https://github.com/pollere/pping.git
 cd pping
 git clone https://github.com/mfontanini/libtins.git
@@ -126,16 +126,20 @@ cmake ../ -DLIBTINS_BUILD_SHARED=0 -DLIBTINS_ENABLE_CXX11=1 \
  -DCMAKE_INSTALL_PREFIX=`dirname $PWD`
 make
 make install
-cd home/$USER/LibreQoS/v1.1/pping/
+cd ..
+cd ..
+```
+Now edit the third line of the makefile to be the libtins install location. Change the third line to:
+```
+LIBTINS = $(HOME)/LibreQoS/v1.1/pping/libtins
+```
+The run
 make
 ```
 
 ### Install InfluxDB
-```
-wget https://dl.influxdata.com/influxdb/releases/influxdb2-2.1.1-xxx.deb
-sudo dpkg -i influxdb2-2.1.1-xxx.deb
-sudo service influxdb start
-```
+Follow the steps at [https://portal.influxdata.com/downloads/](https://portal.influxdata.com/downloads/) to download InfluxDB 2.x.
+
 Restart your system
 ```
 restart
