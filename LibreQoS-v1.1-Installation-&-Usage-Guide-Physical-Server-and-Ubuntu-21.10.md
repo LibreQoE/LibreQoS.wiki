@@ -129,7 +129,11 @@ make install
 cd ..
 cd ..
 ```
-Now edit the third line of the makefile to be the libtins install location. Change the third line to:
+Now edit the third line of the pping makefile to be the libtins install location.
+```
+nano Makefile
+```
+Change the third line to:
 ```
 LIBTINS = $(HOME)/LibreQoS/v1.1/pping/libtins
 ```
