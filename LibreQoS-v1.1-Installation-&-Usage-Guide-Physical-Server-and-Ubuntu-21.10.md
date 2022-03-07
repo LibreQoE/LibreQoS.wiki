@@ -138,9 +138,9 @@ Change the third line to:
 LIBTINS = $(HOME)/LibreQoS/v1.1/pping/libtins
 ```
 The run
+```
 make
 ```
-
 ### Install InfluxDB
 Follow the steps at [https://portal.influxdata.com/downloads/](https://portal.influxdata.com/downloads/) to download InfluxDB 2.x.
 
