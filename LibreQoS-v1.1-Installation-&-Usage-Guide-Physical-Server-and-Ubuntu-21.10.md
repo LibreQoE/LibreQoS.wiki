@@ -156,6 +156,10 @@ Check that Web UI is running:<br>
 ```
 http://SERVER_IP_ADDRESS:8086
 ```
+Create Bucket
+* Data > Buckets > Create Bucket
+
+Call the bucket "libreqos" (all lowercase, without quotes).<br>
 Import Dashboard
 * Boards > Create Dashboard > Import Dashboard
 Then upload the file "influxDBdashboardTemplate.json" to InfluxDB.
