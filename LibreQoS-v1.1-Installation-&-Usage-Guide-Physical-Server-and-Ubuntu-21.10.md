@@ -98,8 +98,8 @@ cd home/$USER/
 git clone https://github.com/rchac/LibreQoS.git
 sudo apt update
 sudo apt install python3-pip clang gcc llvm libelf-dev
-python3 -m pip install ipaddress schedule influxdb-client requests
-sudo python3 -m pip install ipaddress schedule influxdb-client requests
+python3 -m pip install ipaddress schedule influxdb-client requests flask
+sudo python3 -m pip install ipaddress schedule influxdb-client requests flask
 ```
 ### Install and compile XDP-CPUMAP-TC
 ```
