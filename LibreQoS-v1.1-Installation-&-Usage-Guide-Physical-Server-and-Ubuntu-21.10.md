@@ -97,7 +97,6 @@ Cd to your preferred directory and download the latest release
 cd home/$USER/
 sudo apt update
 sudo apt install python3-pip clang gcc llvm libelf-dev git nano
-python3 -m pip install ipaddress schedule influxdb-client requests flask
 sudo python3 -m pip install ipaddress schedule influxdb-client requests flask
 git clone https://github.com/rchac/LibreQoS.git
 ```
