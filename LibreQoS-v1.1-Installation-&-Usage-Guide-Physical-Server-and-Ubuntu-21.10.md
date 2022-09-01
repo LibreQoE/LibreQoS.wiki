@@ -91,6 +91,11 @@ Then run
 ```
 sudo netplan apply
 ```
+### Disable IRQbalance
+```
+sudo systemctl stop irqbalance
+sudo systemctl disable irqbalance
+```
 ### Install LibreQoS and dependencies
 Cd to your preferred directory and download the latest release
 ```
