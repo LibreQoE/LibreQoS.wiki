@@ -1,5 +1,14 @@
 # LibreQoS v1.1 Installation & Usage Guide  - Physical Server and Ubuntu 21.10
 
+## Network Design Assumptions
+- Edge and Core routers with MTU 1500 on links between them
+- If you use MPLS, you would terminate MPLS traffic at the core router.
+LibreQoS cannot decapsulate MPLS on its own.
+- OSPF primary link (low cost) through the server running LibreQoS
+- OSPF backup link
+
+![](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/design.png)
+
 ## Download Ubuntu Server 21.10
 Download Ubuntu Server 21.10 from <a href="https://ubuntu.com/download/server">https://ubuntu.com/download/server</a>. This release uses Linux kernel version 5.13. Kernel 5.11 or greater is required, as 5.11 includes patches which allow us to make use of XDP-CPUMAP-TC.
 
