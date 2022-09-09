@@ -111,8 +111,8 @@ Cd to your preferred directory and download the latest release
 cd home/$USER/
 sudo apt update
 sudo apt install python3-pip clang gcc llvm libelf-dev git nano
-python3 -m pip install ipaddress schedule influxdb-client requests flask flask_restful flask_httpauth waitress
-sudo python3 -m pip install ipaddress schedule influxdb-client requests flask flask_restful flask_httpauth waitress
+python3 -m pip install ipaddress schedule influxdb-client requests flask flask_restful flask_httpauth waitress psutil
+sudo python3 -m pip install ipaddress schedule influxdb-client requests flask flask_restful flask_httpauth waitress psutil
 git clone https://github.com/rchac/LibreQoS.git
 ```
 ### Install and compile XDP-CPUMAP-TC
