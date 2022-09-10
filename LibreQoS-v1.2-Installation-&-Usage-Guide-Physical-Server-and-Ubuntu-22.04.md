@@ -1,4 +1,4 @@
-# LibreQoS v1.2 Installation & Usage Guide  - Physical Server and Ubuntu 21.10
+# LibreQoS v1.2 Installation & Usage Guide  - Physical Server and Ubuntu 22.04
 
 ## Network Design Assumptions
 - Edge and Core routers with MTU 1500 on links between them
