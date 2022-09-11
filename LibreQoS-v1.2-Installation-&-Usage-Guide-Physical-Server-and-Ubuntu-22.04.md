@@ -236,6 +236,8 @@ After=network.service
 [Service]
 WorkingDirectory=/home/YOUR_USERNAME/LibreQoS/v1.2
 ExecStart=/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/v1.2/scheduled.py
+ExecStopPost=/bin/bash -c '/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/v1.2/LibreQoS.py --clearrules'
+ExecStop=/bin/bash -c '/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/v1.2/LibreQoS.py --clearrules'
 Restart=always
 
 [Install]
