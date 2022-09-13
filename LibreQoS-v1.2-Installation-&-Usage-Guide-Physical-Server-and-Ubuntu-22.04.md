@@ -178,6 +178,8 @@ Import Dashboard
 * Boards > Create Dashboard > Import Dashboard
 Then upload the file "influxDBdashboardTemplate.json" to InfluxDB.
 
+[Generate an InfluxDB Token](https://docs.influxdata.com/influxdb/cloud/security/tokens/create-token/). It will be added to ispConfig.py in the following steps.
+
 ### Modify ispConfig.py
 ```
 cd /home/$USER/LibreQoS/v1.2/
@@ -205,14 +207,15 @@ to allow the program to actually run the commands.
 ```
 * You will want to use scp or sftp to access files from your LibreQoS server, for easier file editing. Here's how to access via scp or sftp using an [Ubuntu](https://www.addictivetips.com/ubuntu-linux-tips/sftp-server-ubuntu/) or [Windows](https://winscp.net/eng/index.php) machine.
 * Modify the network.json file using your preferred JSON editor (Geany for example), following the template.
-* Parent node name must match that used for clients in Shaper.csv 
-* Modify the Shaper.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
-* An IPv4 address and Hostname is is required for each entry.
+* Parent node name must match that used for clients in ShapedDevices.csv 
+* Modify the ShapedDevices.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
+* An IPv4 address or IPv6 address is required for each entry.
 * The shaper allows you to set minimum guaranteed, and maximum allowed bandwidth per subscriber.
 * Recommendation: set the min bandwidth to something like 25/10 and max to 1.15X advertised plan rate.
-    * For example, for a customer with a 100/15Mbps plan, set their min to 25/10Mbps and max to 115/18Mbps. This way, when an AP hits its ceiling, users have any remaining AP capacity fairly distributed between them. This is to avoid a scenario where you have an AP oversubscribed and guarantee impossible minimum bandwidth minimums, because then the shaper for that AP will not be able to apply its ceiling, and you'll see packet loss as the AP hits 100% utilization. In such a scenario, if you had 4 customers on an AP, all with 100Mbps minimums, and that AP caps at 220Mbps - those 4 customers could initiate a large file download at the same time, and their minimums would override the AP shaper, forcing the system to let 400Mbps through (not possible). Instead, use bandwidth minimums and maximums, so the AP ceiling is always respected, even in unlikely high-demand scenarios. Ensure a reasonable minimum bandwidth such as 25/10Mbps for every subscriber, allowing them to utilize up to the maximum provided when AP utilization is below 100%. For customers with SLA contracts that guarantee them a minimum bandwidth, set their plan rate as the minimum bandwidth. That way when an AP approaches its ceiling, SLA customers will always get that amount.
+    * For example, for a customer with a 100/15Mbps plan, set their min to 25/10Mbps and max to 115/18Mbps. This way, when an AP hits its ceiling, users have any remaining AP capacity fairly distributed between them.
+    * Ensure a reasonable minimum bandwidth such as 25/10Mbps for every subscriber, allowing them to utilize up to the maximum provided when AP utilization is below 100%. For customers with SLA contracts that guarantee them a minimum bandwidth, set their plan rate as the minimum bandwidth. That way when an AP approaches its ceiling, SLA customers will always get that amount.
 
-![Shaper.csv](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newShaperCsv.png?raw=true "Shaper.csv")
+![ShapedDevices.csv](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newShaperCsv.png?raw=true "Shaper.csv")
 
 ## How to run LibreQoS
 ### One-Time Runs
@@ -257,9 +260,19 @@ You can check the status of the service using
 ```
 sudo systemctl status LibreQoS.service
 ```
-You can restart the service to refresh any changes you've made to the Shaper.csv file by doing
+You can restart the service to refresh any changes you've made to the ShapedDevices.csv file by doing
 ```
 sudo systemctl restart LibreQoS.service
 ```
+You can also stop the service to remove all queues and IP rules by doing
+```
+sudo systemctl stop LibreQoS.service
+```
 ## Common Issue - Program Running, But Traffic Not Shaping
 In ispConfig.py, make sure the edge and core interfaces correspond to correctly to the edge and core. Try swapping the interfaces to see if shaping starts to work.
+
+## Performance Tuning
+### OSPF
+It is recommended to set the OSPF timers of both OSPF neighbors (core and edge router) to minimize downtime upon a reboot of the LibreQoS server.
+* hello interval
+* dead
