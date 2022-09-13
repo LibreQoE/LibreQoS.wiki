@@ -178,6 +178,8 @@ Import Dashboard
 * Boards > Create Dashboard > Import Dashboard
 Then upload the file "influxDBdashboardTemplate.json" to InfluxDB.
 
+[Generate an InfluxDB Token](https://docs.influxdata.com/influxdb/cloud/security/tokens/create-token/). It will be added to ispConfig.py in the following steps.
+
 ### Modify ispConfig.py
 ```
 cd /home/$USER/LibreQoS/v1.1/
@@ -261,3 +263,9 @@ sudo systemctl restart LibreQoS.service
 ```
 ## Common Issue - Program Running, But Traffic Not Shaping
 In ispConfig.py, make sure the edge and core interfaces correspond to correctly to the edge and core. Try swapping the interfaces to see if shaping starts to work.
+
+## Performance Tuning
+### OSPF
+It is recommended to set the OSPF timers of both OSPF neighbors (core and edge router) to minimize downtime upon a reboot of the LibreQoS server.
+* hello interval
+* dead
