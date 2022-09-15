@@ -13,10 +13,11 @@ LibreQoS cannot decapsulate MPLS on its own.
 Download Ubuntu Server 22.04 from <a href="https://ubuntu.com/download/server">https://ubuntu.com/download/server</a>.
 
 ## Install Ubuntu
-Boot Ubuntu Server from USB.
-Follow the steps to install Ubuntu Server.
-On the Networking settings step, it is recommended to assign a static IP address.
-Ensure SSH server is enabled so you can more easily log into the server later.
+1. Boot Ubuntu Server from USB.
+1. Follow the steps to install Ubuntu Server.
+1. If you use a Mellanox network card, the Ubuntu Server installer will ask you whether to install the mellanox/intel NIC drivers. Check the box to confirm. This extra driver is important.
+1. On the Networking settings step, it is recommended to assign a static IP address to the management NIC.
+1. Ensure SSH server is enabled so you can more easily log into the server later.
 
 ## Disable Offloading
 We need to disable certain hardware offloading features, as they break XDP, used by XDP-CPUMAP-TC to send traffic to appropriate CPUs.
