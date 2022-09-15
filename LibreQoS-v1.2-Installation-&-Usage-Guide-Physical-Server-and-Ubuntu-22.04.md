@@ -160,7 +160,7 @@ Follow the steps at [https://portal.influxdata.com/downloads/](https://portal.in
 
 Restart your system
 ```
-restart
+sudo reboot
 ```
 Check to ensure influxdb is running properly. Should show "Active: active" with green dot.
 ```
