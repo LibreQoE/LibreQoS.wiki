@@ -126,7 +126,7 @@ cd src/
 make
 ```
 
-### Install PPing + libtins
+### (Optional) Install PPing + libtins for latency graphing
 ```
 cd /home/$USER/LibreQoS/v1.2
 git clone https://github.com/pollere/pping.git
@@ -156,7 +156,7 @@ The run
 ```
 make
 ```
-### Install InfluxDB
+### (Optional) Install InfluxDB for Graphing
 Follow the steps at [https://portal.influxdata.com/downloads/](https://portal.influxdata.com/downloads/) to download InfluxDB 2.x.
 
 Restart your system
