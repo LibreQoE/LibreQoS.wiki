@@ -224,7 +224,7 @@ One-time runs show the response from the terminal for each filter rule applied, 
 * Modify setting parameters in ispConfig.py to suit your environment
 * For one-time runs, use
 ```
-sudo python3 ./LibreQoS.py
+sudo ./LibreQoS.py
 ```
 ### Running as a service
 You can use the scheduled.py file to set the time of day you want the shapers to be refreshed at after the initial run.
