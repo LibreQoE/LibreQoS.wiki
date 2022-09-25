@@ -177,7 +177,7 @@ Create Bucket
 Call the bucket "libreqos" (all lowercase, without quotes).<br>
 Import Dashboard
 * Boards > Create Dashboard > Import Dashboard
-Then upload the file "influxDBdashboardTemplate.json" to InfluxDB.
+Then upload the file [influxDBdashboardTemplate.json](https://github.com/rchac/LibreQoS/blob/main/v1.2/influxDBdashboardTemplate.json) to InfluxDB.
 
 [Generate an InfluxDB Token](https://docs.influxdata.com/influxdb/cloud/security/tokens/create-token/). It will be added to ispConfig.py in the following steps.
 
