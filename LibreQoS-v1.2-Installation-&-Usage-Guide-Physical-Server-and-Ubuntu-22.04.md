@@ -212,9 +212,10 @@ to allow the program to actually run the commands.
 * Modify the ShapedDevices.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
 * An IPv4 address or IPv6 address is required for each entry.
 * The shaper allows you to set minimum guaranteed, and maximum allowed bandwidth per subscriber.
-* Recommendation: set the min bandwidth to something like 25/10 and max to 1.15X advertised plan rate.
-    * For example, for a customer with a 100/15Mbps plan, set their min to 25/10Mbps and max to 115/18Mbps. This way, when an AP hits its ceiling, users have any remaining AP capacity fairly distributed between them.
-    * Ensure a reasonable minimum bandwidth such as 25/10Mbps for every subscriber, allowing them to utilize up to the maximum provided when AP utilization is below 100%. For customers with SLA contracts that guarantee them a minimum bandwidth, set their plan rate as the minimum bandwidth. That way when an AP approaches its ceiling, SLA customers will always get that amount.
+* The minimum allowed plan rates for Circuits are 2Mbit. Bandwidth min and max should both be above that threshold.
+* Recommendation: set the min bandwidth to something like 25/10 and max to 1.15X advertised plan rate by using bandwidthOverheadFactor = 1.15
+    * This way, when an AP hits its ceiling, users have any remaining AP capacity fairly distributed between them.
+    * Ensure a reasonable minimum bandwidth minimum for every subscriber, allowing them to utilize up to the maximum provided when AP utilization is below 100%. For customers with SLA contracts that guarantee them a minimum bandwidth, set their plan rate as the minimum bandwidth. That way when an AP approaches its ceiling, SLA customers will always get that amount.
 
 ![ShapedDevices.csv](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newShaperCsv.png?raw=true "Shaper.csv")
 
