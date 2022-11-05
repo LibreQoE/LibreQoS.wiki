@@ -1,5 +1,9 @@
 # LibreQoS v1.3 Installation & Usage Guide  - Physical Server and Ubuntu 22.04
 
+## Notes for upgrading from v1.2 or prior
+### Custom CRM Integrations
+If you use a custom CRM integration, please ensure your integration uses a unique circuit identifier for the 'Circuit ID' field in ShapedDevices.csv. This is now required in v1.3 in order to make partial reloading possible. A good choice for this ID would be the subscriber site ID your CRM provides for customer service locations. Multiple devices within the same circuit would use the same 'Circuit ID', but aside from that, all Circuit IDs should be distinct. The built-in Splynx and UISP integrations for v1.3 handle this automatically.
+
 ## Network Design Assumptions
 Officially supported configuration:
 - Edge and Core routers with MTU 1500 on links between them
@@ -126,23 +130,25 @@ Cd to your preferred directory and download the latest release
 ```
 cd home/$USER/
 sudo apt update
-sudo apt install python3-pip clang gcc gcc-multilib llvm libelf-dev git nano
-python3 -m pip install ipaddress schedule influxdb-client requests flask flask_restful flask_httpauth waitress psutil binpacking
-sudo python3 -m pip install ipaddress schedule influxdb-client requests flask flask_restful flask_httpauth waitress psutil binpacking
+sudo apt install python3-pip clang gcc gcc-multilib llvm libelf-dev git nano graphviz
+python3 -m pip install ipaddress schedule influxdb-client requests flask flask_restful flask_httpauth waitress psutil binpacking graphviz
+sudo python3 -m pip install ipaddress schedule influxdb-client requests flask flask_restful flask_httpauth waitress psutil binpacking graphviz
 git clone https://github.com/rchac/LibreQoS.git
 ```
-### Install and compile XDP-CPUMAP-TC
+### Install and compile cpumap-pping
 ```
 cd home/$USER/LibreQoS/v1.3
 git submodule update --init
-cd xdp-cpumap-tc/
+cd cpumap-pping/
 git submodule update --init
 cd src/
 make
 ```
 
-### (Optional) Install InfluxDB for Graphing
-Follow the steps at [https://portal.influxdata.com/downloads/](https://portal.influxdata.com/downloads/) to download InfluxDB 2.x.
+### (Recommended) Install InfluxDB for Graphing
+
+For high throughput networks (5+ Gbps) you will likely want to install InfluxDB to a separate machine or VM from that of the LibreQoS server to avoid CPU load.
+To install InfluxDB 2.x., follow the steps at [https://portal.influxdata.com/downloads/](https://portal.influxdata.com/downloads/) 
 
 Restart your system
 ```
@@ -160,6 +166,7 @@ Create Bucket
 * Data > Buckets > Create Bucket
 
 Call the bucket "libreqos" (all lowercase, without quotes).<br>
+Have it store as many days of data as you prefer. 7 days is standard.<>
 Import Dashboard
 * Boards > Create Dashboard > Import Dashboard
 Then upload the file [influxDBdashboardTemplate.json](https://github.com/rchac/LibreQoS/blob/main/v1.3/influxDBdashboardTemplate.json) to InfluxDB.
@@ -178,7 +185,7 @@ nano ispConfig.py
 ### Configure your network topology and clients
 
 #### Flat Network Topology
-For networks with no Parent Nodes (no strictly defined Access Points or Sites) oeprators can set network.json to
+For networks with no Parent Nodes (no strictly defined Access Points or Sites) operators can set network.json to
 ```
 {}
 ```
@@ -208,7 +215,7 @@ Most WISP networks use a Hierarchical Network Topology, which can be defined in 
 
 Note regarding SLAs: For customers with SLA contracts that guarantee them a minimum bandwidth, set their plan rate as the minimum bandwidth. That way when an AP approaches its ceiling, SLA customers will always get that amount.
 
-![ShapedDevices.csv](https://raw.githubusercontent.com/rchac/LibreQoS/main/docs/guide/newShaperCsv.png?raw=true "Shaper.csv")
+![image](https://user-images.githubusercontent.com/22501920/200134960-28709d0f-48fe-4129-b4fd-70b204cade2c.png)
 
 ## How to run LibreQoS
 ### One-Time / Debug Runs
@@ -241,7 +248,7 @@ After=network.service
 
 [Service]
 WorkingDirectory=/home/YOUR_USERNAME/LibreQoS/v1.3
-ExecStart=/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/v1.3/scheduled.py
+ExecStart=/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/v1.3/scheduler.py
 ExecStopPost=/bin/bash -c '/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/v1.3/LibreQoS.py --clearrules'
 ExecStop=/bin/bash -c '/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/v1.3/LibreQoS.py --clearrules'
 Restart=always
