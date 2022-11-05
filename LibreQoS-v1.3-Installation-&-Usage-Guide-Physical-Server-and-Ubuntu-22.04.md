@@ -147,14 +147,15 @@ make
 
 ### (Recommended) Install InfluxDB for Graphing
 
-For high throughput networks (5+ Gbps) you will likely want to install InfluxDB to a separate machine or VM from that of the LibreQoS server to avoid CPU load.
-To install InfluxDB 2.x., follow the steps at [https://portal.influxdata.com/downloads/](https://portal.influxdata.com/downloads/) 
+To install InfluxDB 2.x., follow the steps at [https://portal.influxdata.com/downloads/](https://portal.influxdata.com/downloads/).
 
-Restart your system
+For high throughput networks (5+ Gbps) you will likely want to install InfluxDB to a separate machine or VM from that of the LibreQoS server to avoid CPU load.
+
+Restart your system that is running InfluxDB
 ```
 sudo reboot
 ```
-Check to ensure influxdb is running properly. Should show "Active: active" with green dot.
+Check to ensure InfluxDB is running properly. This command should show "Active: active" with green dot.
 ```
 sudo service influxdb status
 ```
