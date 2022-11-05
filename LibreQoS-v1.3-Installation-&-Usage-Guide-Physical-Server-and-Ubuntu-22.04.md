@@ -174,24 +174,30 @@ Then upload the file [influxDBdashboardTemplate.json](https://github.com/rchac/L
 [Generate an InfluxDB Token](https://docs.influxdata.com/influxdb/cloud/security/tokens/create-token/). It will be added to ispConfig.py in the following steps.
 
 ### Modify ispConfig.py
+Copy ispConfig.example.py to ispConfig.py and edit as needed
 ```
 cd /home/$USER/LibreQoS/v1.3/
+cp ispConfig.example.py ispConfig.py
 nano ispConfig.py
 ```
-* Set upstreamBandwidthCapacityDownloadMbps and upstreamBandwidthCapacityUploadMbps to match the bandwidth in Mbps of your network's upstream / WAN internet connection
+* Set upstreamBandwidthCapacityDownloadMbps and upstreamBandwidthCapacityUploadMbps to match the bandwidth in Mbps of your network's upstream / WAN internet connection. The same can be done for generatedPNDownloadMbps and generatedPNUploadMbps.
 * Set interfaceA to the interface facing your core router (or bridged internal network if your network is bridged)
 * Set interfaceB to the interface facing your edge router
 * Set ```enableActualShellCommands = True``` to allow the program to actually run the commands.
-### Configure your network topology and clients
+### Integrations
+Integrations now share a common framework thanks to [this pull](https://github.com/rchac/LibreQoS/pull/145). This also allows for graphing the network topology with graphviz.
 
-#### Flat Network Topology
-For networks with no Parent Nodes (no strictly defined Access Points or Sites) operators can set network.json to
+### Configure your network topology and clients
+#### Custom CRM Integrations - Flat Network Topology
+For networks using custom CRM integrations with no Parent Nodes (no strictly defined Access Points or Sites) operators can set network.json to
 ```
 {}
 ```
+If you plan to use the built-in UISP or Splynx integrations, you do not need to create a network.json file quite yet.
 For each entry in ShapedDevices.csv, Parent Node can be left blank for flat networks.
 #### Hierarchical Network Topology
 Most WISP networks use a Hierarchical Network Topology, which can be defined in network.json.
+If you plan to use the built-in UISP integration, it will create this automatically on its first run (assuming network.json is not already present).
 ```
 +-----------------------------------------------------------------------+
 | Entire Network                                                        |
