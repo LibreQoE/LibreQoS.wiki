@@ -188,17 +188,20 @@ nano ispConfig.py
 ### Integrations
 Integrations now share a common framework thanks to [this pull](https://github.com/rchac/LibreQoS/pull/145). This also allows for graphing the network topology with graphviz.
 
-### Configure your network topology and clients
-#### Custom CRM Integrations - Flat Network Topology
-For networks using custom CRM integrations with no Parent Nodes (no strictly defined Access Points or Sites) operators can set network.json to
+### Network.json
+Network.json allows ISP operators to define a Hierarchical Network Topology, or Flat Network Topology.
+
+For networks with no Parent Nodes (no strictly defined Access Points or Sites) edit the network.json to use a Flat Network Topology with
+```nano network.json```
+setting the following file content:
 ```
 {}
 ```
 If you plan to use the built-in UISP or Splynx integrations, you do not need to create a network.json file quite yet.
-For each entry in ShapedDevices.csv, Parent Node can be left blank for flat networks.
-#### Hierarchical Network Topology
-Most WISP networks use a Hierarchical Network Topology, which can be defined in network.json.
-If you plan to use the built-in UISP integration, it will create this automatically on its first run (assuming network.json is not already present).
+
+If you plan to use the built-in UISP integration, it will create this automatically on its first run (assuming network.json is not already present). You can then modify the network.json to more accurately reflect your topology.
+
+If you will not be using an integration, you can manually define the network.json following the template file - network.example.json
 ```
 +-----------------------------------------------------------------------+
 | Entire Network                                                        |
@@ -210,10 +213,16 @@ If you plan to use the built-in UISP integration, it will create this automatica
 | Sub 1 | Sub 2 |       |                       |       | Sub 8 | Sub 9 |
 +-------+-------+-------+-----------------------+-------+-------+-------+
 ```
-* Modify the network.json file using your preferred JSON editor (Geany for example), following the template.
-* Parent node name must match that used for clients in ShapedDevices.csv 
-* Modify the ShapedDevices.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template.
+#### Manual Editing
+* Modify the network.json file using your preferred JSON editor (Geany for example)
+* Parent node name must match that used for clients in ShapedDevices.csv
+
+### ShapedDevices.csv
+If you are using an integration, this file will be automatically generated. If you are not using an integration, you can manually edit the file.
+#### Manual Editing
+* Modify the ShapedDevices.csv file using your preferred spreadsheet editor (LibreOffice Calc, Excel, etc), following the template file - ShapedDevices.example.csv
 * An IPv4 address or IPv6 address is required for each entry.
+* The Access Point or Site name should be set in the Parent Node field. Parent Node can be left blank for flat networks.
 * The ShapedDevices.csv file allows you to set minimum guaranteed, and maximum allowed bandwidth per subscriber.
 * The minimum allowed plan rates for Circuits are 2Mbit. Bandwidth min and max should both be above that threshold.
 * Recommendation: set the min bandwidth to something like 25/10 and max to 1.15X advertised plan rate by using bandwidthOverheadFactor = 1.15
