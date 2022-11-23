@@ -145,7 +145,7 @@ cd src/
 make
 ```
 
-### (Recommended) Install InfluxDB for Graphing
+### Install InfluxDB for Graphing
 
 To install InfluxDB 2.x., follow the steps at [https://portal.influxdata.com/downloads/](https://portal.influxdata.com/downloads/).
 
