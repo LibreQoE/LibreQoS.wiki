@@ -37,6 +37,18 @@ Download Ubuntu Server 22.04 from <a href="https://ubuntu.com/download/server">h
 5. Ensure SSH server is enabled so you can more easily log into the server later.
 6. You can use scp or sftp to access files from your LibreQoS server for easier file editing. Here's how to access via scp or sftp using an [Ubuntu](https://www.addictivetips.com/ubuntu-linux-tips/sftp-server-ubuntu/) or [Windows](https://winscp.net/eng/index.php) machine.
 
+## Use Installer Script (For Sponsors - Skip If Not Applicable)
+Sponsors can use the LibreQoS-Installer script. This script does the following:
+
+* Disables IRQbalance
+* Disables required offloading types using service
+* Creates a bridge between two interfaces - applied by the above service at each boot
+* Installs LibreQoS and cpumap-pping
+
+Once complete - skip to [this section](https://github.com/LibreQoE/LibreQoS/wiki/LibreQoS-v1.3-Installation-&-Usage-Guide-Physical-Server-and-Ubuntu-22.04#install-influxdb-for-graphing) of the guide.
+
+## Setup
+
 ### Disable IRQbalance
 ```
 sudo systemctl stop irqbalance
