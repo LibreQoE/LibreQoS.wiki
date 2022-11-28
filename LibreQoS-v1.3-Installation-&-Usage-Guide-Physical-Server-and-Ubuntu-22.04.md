@@ -197,8 +197,20 @@ nano ispConfig.py
 * Set interfaceA to the interface facing your core router (or bridged internal network if your network is bridged)
 * Set interfaceB to the interface facing your edge router
 * Set ```enableActualShellCommands = True``` to allow the program to actually run the commands.
+
 ### Integrations
 Integrations now share a common framework thanks to [this pull](https://github.com/rchac/LibreQoS/pull/145). This also allows for graphing the network topology with graphviz.
+
+#### UISP Integration
+To run the UISP Integration, use
+```
+python3 integrationUISP.py
+```
+On the first successful run, it will create a network.json and ShapedDevices.csv file.
+If a network.json file exists, it will not be overwritten.
+You can modify the network.json file to more accurately reflect bandwidth limits.
+ShapedDevices.csv will be overwritten every time the UISP integration is run.
+You have the option to run integrationUISP.py automatically on boot and every 30 minutes, which is recommended. This can be enabled by setting ```automaticImportUISP = True``` in ispConfig.py
 
 ### Network.json
 Network.json allows ISP operators to define a Hierarchical Network Topology, or Flat Network Topology.
