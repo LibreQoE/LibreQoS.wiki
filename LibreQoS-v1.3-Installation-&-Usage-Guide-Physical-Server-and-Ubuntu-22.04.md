@@ -275,7 +275,6 @@ To run as a service, we create a systemd service to run scheduler.py.
 scheduler.py does the following:
 * On start: Run a full setup of queues
 * Every 30 minutes: Update queues, pulling new configuration from CRM integration if enabled
-* At 4AM: Runs a full reload of all queues to make sure they perfectly match queueStructure.py and that any changes to network.json can be applied.
 
 On Linux distributions that use systemd, such as Ubuntu, we create
 ```
@@ -318,6 +317,19 @@ You can also stop the service to remove all queues and IP rules by doing
 ```
 sudo systemctl stop LibreQoS.service
 ```
+
+### Crontab
+* At 4AM: Runs a full reload of all queues to make sure they perfectly match queueStructure.py and that any changes to network.json can be applied.
+
+First, check to make sure the cron job does not already exist.
+```
+sudo crontab -l | grep -q 'LibreQoS'  && echo 'entry exists' || echo 'entry does not exist'
+```
+The above should output "entry does not exist". If so, proceed to add it with:
+```
+(sudo crontab -l 2>/dev/null; echo "00 4 * * * /bin/systemctl try-restart LibreQoS") | sudo crontab -
+```
+
 ## Common Issue - Program Running, But Traffic Not Shaping
 In ispConfig.py, make sure the edge and core interfaces correspond to correctly to the edge and core. Try swapping the interfaces to see if shaping starts to work.
 
