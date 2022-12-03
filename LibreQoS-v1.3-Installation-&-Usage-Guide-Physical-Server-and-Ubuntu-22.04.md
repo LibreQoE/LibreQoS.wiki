@@ -328,6 +328,7 @@ sudo crontab -l | grep -q 'LibreQoS'  && echo 'entry exists' || echo 'entry does
 The above should output "entry does not exist". If so, proceed to add it with:
 ```
 (sudo crontab -l 2>/dev/null; echo "00 4 * * * /bin/systemctl try-restart LibreQoS") | sudo crontab -
+sudo /etc/init.d/cron start
 ```
 
 ## Common Issue - Program Running, But Traffic Not Shaping
