@@ -149,7 +149,7 @@ git clone https://github.com/rchac/LibreQoS.git
 ```
 ### Install and compile cpumap-pping
 ```
-cd home/$USER/LibreQoS/v1.3
+cd home/$USER/LibreQoS/src
 git submodule update --init
 cd cpumap-pping/
 git submodule update --init
@@ -182,14 +182,14 @@ Call the bucket "libreqos" (all lowercase, without quotes).<br>
 Have it store as many days of data as you prefer. 7 days is standard.<>
 Import Dashboard
 * Boards > Create Dashboard > Import Dashboard
-Then upload the file [influxDBdashboardTemplate.json](https://github.com/rchac/LibreQoS/blob/main/v1.3/influxDBdashboardTemplate.json) to InfluxDB.
+Then upload the file [influxDBdashboardTemplate.json](https://github.com/rchac/LibreQoS/blob/main/src/influxDBdashboardTemplate.json) to InfluxDB.
 
 [Generate an InfluxDB Token](https://docs.influxdata.com/influxdb/cloud/security/tokens/create-token/). It will be added to ispConfig.py in the following steps.
 
 ### Modify ispConfig.py
 Copy ispConfig.example.py to ispConfig.py and edit as needed
 ```
-cd /home/$USER/LibreQoS/v1.3/
+cd /home/$USER/LibreQoS/src/
 cp ispConfig.example.py ispConfig.py
 nano ispConfig.py
 ```
@@ -286,10 +286,10 @@ Then paste the text below, replacing "/home/YOUR_USERNAME/LibreQoS" with whereve
 After=network.service
 
 [Service]
-WorkingDirectory=/home/YOUR_USERNAME/LibreQoS/v1.3
-ExecStart=/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/v1.3/scheduler.py
-ExecStopPost=/bin/bash -c '/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/v1.3/LibreQoS.py --clearrules'
-ExecStop=/bin/bash -c '/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/v1.3/LibreQoS.py --clearrules'
+WorkingDirectory=/home/YOUR_USERNAME/LibreQoS/src
+ExecStart=/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/src/scheduler.py
+ExecStopPost=/bin/bash -c '/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/src/LibreQoS.py --clearrules'
+ExecStop=/bin/bash -c '/usr/bin/python3 /home/YOUR_USERNAME/LibreQoS/src/LibreQoS.py --clearrules'
 Restart=always
 
 [Install]
