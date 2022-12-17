@@ -16,6 +16,8 @@ LibreQoS cannot decapsulate MPLS on its own.
 
 Is it possible to use LibreQoS in-line without a core router, but that setup requires depending on STP instead of OSPF, which can cause issues. Such configurations are not officially supported.
 
+## Network Interface Card
+LibreQoS requires a NIC with 2 or more RX/TX queues and XDP support. While many cards theoretically meet these requirements, less commonly used cards tend to have unreported driver bugs which impede XDP functionality and make them unusable for our purposes. At this time we can only recommend Intel x520, Intel x710, and Nvidia (ConnectX-5 or newer) NICs.
 
 ## Server Setup
 
@@ -331,8 +333,11 @@ The above should output "entry does not exist". If so, proceed to add it with:
 sudo /etc/init.d/cron start
 ```
 
-## Common Issue - Program Running, But Traffic Not Shaping
+## Common Issues
+### Program Running, But Traffic Not Shaping
 In ispConfig.py, make sure the edge and core interfaces correspond to correctly to the edge and core. Try swapping the interfaces to see if shaping starts to work.
+### RTNETLINK answers: Invalid argument
+This tends to show up when the MQ qdisc cannot be added correctly to the NIC interface. This would suggest the NIC has insufficient RX/TX queues. Please make sure you are using the [recommended NICs](#network-interface-card).
 
 ## Performance Tuning
 ### OSPF
