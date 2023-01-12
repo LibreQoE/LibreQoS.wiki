@@ -145,8 +145,8 @@ Cd to your preferred directory and download the latest release
 cd home/$USER/
 sudo apt update
 sudo apt install python3-pip clang gcc gcc-multilib llvm libelf-dev git nano graphviz
-python3 -m pip install ipaddress schedule influxdb-client requests flask flask_restful flask_httpauth waitress psutil binpacking graphviz
-sudo python3 -m pip install ipaddress schedule influxdb-client requests flask flask_restful flask_httpauth waitress psutil binpacking graphviz
+python3 -m pip install -r requirements.txt
+sudo python3 -m pip install -r requirements.txt
 git clone https://github.com/rchac/LibreQoS.git
 ```
 ### Install and compile cpumap-pping
