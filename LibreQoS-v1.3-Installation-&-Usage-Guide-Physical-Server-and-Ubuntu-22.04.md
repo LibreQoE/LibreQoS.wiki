@@ -148,6 +148,7 @@ sudo apt install python3-pip clang gcc gcc-multilib llvm libelf-dev git nano gra
 python3 -m pip install -r requirements.txt
 sudo python3 -m pip install -r requirements.txt
 git clone https://github.com/rchac/LibreQoS.git
+git checkout 5ef602044a186c93cbc4971f5e0e7945ac583269
 ```
 ### Install and compile cpumap-pping
 ```
